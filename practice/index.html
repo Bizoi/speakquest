@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Sandwich Party — אימון ממוקד לכיתה ד׳</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261130b" />
 </head>
 <body>
   <div class="app-shell">
     <header class="top-header">
       <div class="brand-area">
-        <h1>🥪 The Sandwich Party — אימון זיכרון פעיל</h1>
+        <h1 id="brand-title">🥪 Unit 1: The Sandwich Party — אימון זיכרון פעיל (76 מילים)</h1>
         <p class="brand-subtitle">יחידת לימוד לכיתה ד׳ · ספרינטים קצרים של 5 מילים · אימות כפול + הקלטה ושמיעה עצמית</p>
       </div>
       <div class="header-stats">
@@ -23,10 +23,10 @@
     </header>
 
     <div class="unit-switcher" role="group" aria-label="בחירת יחידת לימוד">
-      <button type="button" class="unit-btn active" data-unit="unit1" id="btn-unit-1">
+      <button type="button" class="unit-btn active" data-unit="unit1" id="btn-unit-1" onclick="window.switchUnit && window.switchUnit('unit1')">
         🥪 Unit 1: The Sandwich Party (76 מילים ומשפטים)
       </button>
-      <button type="button" class="unit-btn" data-unit="unit2" id="btn-unit-2">
+      <button type="button" class="unit-btn" data-unit="unit2" id="btn-unit-2" onclick="window.switchUnit && window.switchUnit('unit2')">
         🏠 Unit 2: My Home, School &amp; Town (40 מילים ומשפטים)
       </button>
     </div>
@@ -53,7 +53,7 @@
     <main id="app-main" aria-live="polite"></main>
   </div>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=20261130b"></script>
+  <script src="app.js?v=20261130b"></script>
 </body>
 </html>

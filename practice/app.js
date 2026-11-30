@@ -83,6 +83,12 @@
     const totalMastered = ALL_WORDS.filter(w => getWordMastery(w.id).mastered).length;
     const statMastered = document.getElementById('stat-mastered');
     const reviewCount = document.getElementById('review-count');
+    const brandTitle = document.getElementById('brand-title') || document.querySelector('.brand-area h1');
+    if (brandTitle) {
+      brandTitle.textContent = state.currentUnit === 'unit2'
+        ? '🏠 Unit 2: My Home, School & Town — אימון זיכרון פעיל (40 מילים)'
+        : '🥪 Unit 1: The Sandwich Party — אימון זיכרון פעיל (76 מילים)';
+    }
     if (statMastered) {
       statMastered.textContent = `✅ נלמדו ביחידה: ${unitMastered}/${unitWords.length} (סה"כ: ${totalMastered}/${ALL_WORDS.length})`;
     }
@@ -503,6 +509,14 @@
     container.innerHTML = `
       ${reviewBannerHtml}
       <div class="practice-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px; padding-bottom:10px; border-bottom:1px dashed var(--border);">
+          <div style="font-weight:800; font-size:1.05rem; color:var(--primary);">
+            📚 אתם מתרגלים עכשיו: ${state.currentUnit === 'unit2' ? 'Unit 2 — הבית, בית הספר והסביבה שלי (40 מילים חדשות ב-4 מגירות)' : 'Unit 1 — The Sandwich Party (76 מילים ב-6 מגירות)'}
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-quick-toggle-unit" style="font-size:0.86rem; padding:6px 12px;">
+            ${state.currentUnit === 'unit2' ? '🥪 מעבר ל-Unit 1 (76 מילים)' : '🏠 מעבר ל-Unit 2 (40 מילים חדשות)'}
+          </button>
+        </div>
         <h2 style="font-size:1.2rem; margin-bottom:6px;">איך עובד אימון הזיכרון שלנו? (אימות משולש ● ● ● 3/3 + 4 אפשרויות + הקראה כל 4 שאלות!)</h2>
         <p style="color:var(--text-muted); font-size:0.93rem;">
           בכל ספרינט מתרגלים רק <strong>5 מילים קצרות</strong> עם <strong>4 אפשרויות בחירה</strong> בכל שאלה ו<strong>אימות משולש ומרווח (3/3)</strong>:
@@ -516,6 +530,13 @@
       <div class="drawers-grid">${drawersHtml}</div>
       <div id="drawer-preview-box"></div>
     `;
+
+    const quickToggleUnitBtn = document.getElementById('btn-quick-toggle-unit');
+    if (quickToggleUnitBtn) {
+      quickToggleUnitBtn.addEventListener('click', () => {
+        switchUnit(state.currentUnit === 'unit2' ? 'unit1' : 'unit2');
+      });
+    }
 
     const launchReviewBtn = document.getElementById('btn-launch-review-now');
     if (launchReviewBtn) {
@@ -1704,11 +1725,16 @@
 
   function switchUnit(newUnit) {
     state.currentUnit = newUnit;
+    if (state.mode === 'days' && newUnit === 'unit2') {
+      state.mode = 'vocab';
+      syncTabButtons();
+    }
     activeSession = null;
     syncUnitButtons();
     saveState();
     render();
   }
+  window.switchUnit = switchUnit;
 
   function syncUnitButtons() {
     const unit = state.currentUnit || 'unit1';
