@@ -1,6 +1,7 @@
 const DRAWERS = [
   {
     id: 'sandwich',
+    unitId: 'unit1',
     title: '🥪 מגירה 1: הכנת הכריך והירקות',
     subtitle: '14 מילים · לחם, גבינה, ירקות והכנת ארוחה',
     words: [
@@ -22,6 +23,7 @@ const DRAWERS = [
   },
   {
     id: 'treats',
+    unitId: 'unit1',
     title: '🍫 מגירה 2: פינוקים, שתייה ורעב',
     subtitle: '15 מילים · מתוקים, משקאות, רעב וצמא',
     words: [
@@ -44,6 +46,7 @@ const DRAWERS = [
   },
   {
     id: 'party',
+    unitId: 'unit1',
     title: '🍽️ מגירה 3: ארוחות, מקומות והמסיבה',
     subtitle: '13 מילים · בוקר, צהריים, ערב, מטבח ומסיבה',
     words: [
@@ -64,6 +67,7 @@ const DRAWERS = [
   },
   {
     id: 'days',
+    unitId: 'unit1',
     title: '📅 מגירה 4: ימות השבוע וזמן',
     subtitle: '14 מילים · 7 ימים (באות גדולה!) + אתמול, היום, מחר',
     words: [
@@ -85,6 +89,7 @@ const DRAWERS = [
   },
   {
     id: 'numbers',
+    unitId: 'unit1',
     title: '🔢 מגירה 5: מספרים 11–20',
     subtitle: '10 מילים · המספרים מאחת-עשרה עד עשרים',
     words: [
@@ -102,6 +107,7 @@ const DRAWERS = [
   },
   {
     id: 'actions',
+    unitId: 'unit1',
     title: '🦷 מגירה 6: גוף ופעולות יומיומיות',
     subtitle: '10 מילים · פה, שיניים, לשטוף, לחלוק ופעולות למסיבה',
     words: [
@@ -116,6 +122,78 @@ const DRAWERS = [
       { id: 'start', en: 'start', he: 'להתחיל', emoji: '🏁', drawerId: 'actions', phonics: null, shortEn: 'Start the party', shortHe: 'להתחיל את המסיבה', hintSound: 'מתחיל ב-st (סְטָארְט)', hintContext: 'ההפך מלסיים — כפתור ההתחלה במשחק' },
       { id: 'short', en: 'short', he: 'קצר', emoji: '📏', drawerId: 'actions', phonics: 'sh', shortEn: 'A short day', shortHe: 'יום קצר', hintSound: 'מתחיל בצליל sh (שׁוֹרְט)', hintContext: 'ההפך מארוך (long)' }
     ]
+  },
+  {
+    id: 'u2_home',
+    unitId: 'unit2',
+    title: '🏠 מגירה 1 (Unit 2): הבית והחדר שלי',
+    subtitle: '10 מילים · חדר, רהיטים, חלון, דלת ומדף',
+    words: [
+      { id: 'house', en: 'house', he: 'בית', emoji: '🏠', drawerId: 'u2_home', unitId: 'unit2', phonics: null, shortEn: 'A big house', shortHe: 'בית גדול', hintSound: 'מתחיל ב-h (הַאוּס)', hintContext: 'המבנה שבו המשפחה שלנו גרה' },
+      { id: 'room', en: 'room', he: 'חדר', emoji: '🚪', drawerId: 'u2_home', unitId: 'unit2', phonics: null, shortEn: 'Clean your room', shortHe: 'סדר את החדר שלך', hintSound: 'מתחיל ב-r עם oo ארוכה (רוּם)', hintContext: 'בתוך הבית יש סלון, מטבח ו___ שינה' },
+      { id: 'bed', en: 'bed', he: 'מיטה', emoji: '🛏️', drawerId: 'u2_home', unitId: 'unit2', phonics: null, shortEn: 'Sleep in bed', shortHe: 'לישון במיטה', hintSound: 'מילה קצרה: בֶּד (b-e-d)', hintContext: 'שוכבים עליה עם כרית ושמיכה כשישנים בלילה' },
+      { id: 'chair', en: 'chair', he: 'כיסא', emoji: '🪑', drawerId: 'u2_home', unitId: 'unit2', phonics: 'ch', shortEn: 'Sit on chair', shortHe: 'לשבת על כיסא', hintSound: 'מתחיל בצליל ch (צ׳ייר)', hintContext: 'יושבים עליו ליד השולחן בכיתה או בבית' },
+      { id: 'window', en: 'window', he: 'חלון', emoji: '🪟', drawerId: 'u2_home', unitId: 'unit2', phonics: null, shortEn: 'Open the window', shortHe: 'לפתוח את החלון', hintSound: 'מתחיל ב-win (וִוינְדוֹ)', hintContext: 'פותחים אותו בקיר כדי שייכנסו אוויר ואור לחדר' },
+      { id: 'door', en: 'door', he: 'דלת', emoji: '🚪', drawerId: 'u2_home', unitId: 'unit2', phonics: null, shortEn: 'Close the door', shortHe: 'לסגור את הדלת', hintSound: 'מתחיל ב-d (דוֹר)', hintContext: 'פותחים וסוגרים אותה כשנכנסים לחדר או לבית' },
+      { id: 'bath', en: 'bath', he: 'אמבטיה', emoji: '🛁', drawerId: 'u2_home', unitId: 'unit2', phonics: 'th', shortEn: 'In the bath', shortHe: 'בתוך האמבטיה', hintSound: 'מסתיים בצליל th עם לשון בין השיניים 👅 (בָּאת׳)', hintContext: 'מתקלחים ומתרחצים בה במים חמים וסבון' },
+      { id: 'shelf', en: 'shelf', he: 'מדף', emoji: '📚', drawerId: 'u2_home', unitId: 'unit2', phonics: 'sh', shortEn: 'Book on shelf', shortHe: 'ספר על המדף', hintSound: 'מתחיל בצליל sh (שֶׁלְף)', hintContext: 'לוח עץ על הקיר שמניחים עליו ספרים וצעצועים' },
+      { id: 'lamp', en: 'lamp', he: 'מנורה', emoji: '💡', drawerId: 'u2_home', unitId: 'unit2', phonics: null, shortEn: 'Turn on lamp', shortHe: 'להדליק מנורה', hintSound: 'מתחיל ב-l (לָאמְפּ)', hintContext: 'מפיצה אור בחדר כשחשוך בערב' },
+      { id: 'floor', en: 'floor', he: 'רצפה', emoji: '🧹', drawerId: 'u2_home', unitId: 'unit2', phonics: null, shortEn: 'On the floor', shortHe: 'על הרצפה', hintSound: 'מתחיל ב-fl (פְלוֹר)', hintContext: 'דורכים עליה ברגליים ומטאטאים אותה בחדר' }
+    ]
+  },
+  {
+    id: 'u2_school',
+    unitId: 'unit2',
+    title: '🎒 מגירה 2 (Unit 2): בית הספר והכיתה',
+    subtitle: '10 מילים · מורה, תלמיד, מחברת, ספר, לוח ומקצועות',
+    words: [
+      { id: 'school', en: 'school', he: 'בית ספר', emoji: '🏫', drawerId: 'u2_school', unitId: 'unit2', phonics: null, shortEn: 'Go to school', shortHe: 'ללכת לבית הספר', hintSound: 'מתחיל ב-sch שנשמע סְקוּל', hintContext: 'המקום שבו לומדים בבוקר עם המורה והחברים' },
+      { id: 'teacher', en: 'teacher', he: 'מורה', emoji: '👩‍🏫', drawerId: 'u2_school', unitId: 'unit2', phonics: 'ch', shortEn: 'Ask the teacher', shortHe: 'לשאול את המורה', hintSound: 'באמצע יש צליל ch (טִיצ׳-אֶר)', hintContext: 'מי שמלמד או מלמדת את התלמידים בכיתה' },
+      { id: 'pupil', en: 'pupil', he: 'תלמיד/ה', emoji: '🧑‍🎓', drawerId: 'u2_school', unitId: 'unit2', phonics: null, shortEn: 'A good pupil', shortHe: 'תלמיד טוב', hintSound: 'מתחיל ב-p (פְּיוּפִּיל)', hintContext: 'ילד או ילדה שלומדים בבית הספר' },
+      { id: 'book', en: 'book', he: 'ספר', emoji: '📖', drawerId: 'u2_school', unitId: 'unit2', phonics: null, shortEn: 'Read a book', shortHe: 'לקרוא ספר', hintSound: 'מתחיל ב-b (בּוּק)', hintContext: 'יש בו דפים וסיפורים שקוראים' },
+      { id: 'notebook', en: 'notebook', he: 'מחברת', emoji: '📓', drawerId: 'u2_school', unitId: 'unit2', phonics: null, shortEn: 'Open your notebook', shortHe: 'פתח את המחברת שלך', hintSound: 'note + book (נוֹט-בּוּק)', hintContext: 'כותבים בה בעיפרון את התרגילים בשיעור' },
+      { id: 'pencil', en: 'pencil', he: 'עיפרון', emoji: '✏️', drawerId: 'u2_school', unitId: 'unit2', phonics: null, shortEn: 'Write with pencil', shortHe: 'לכתוב בעיפרון', hintSound: 'מתחיל ב-pen (פֶּנְסִיל)', hintContext: 'כלי כתיבה בקלמר שאפשר למחוק במחק' },
+      { id: 'bag', en: 'bag', he: 'תיק', emoji: '🎒', drawerId: 'u2_school', unitId: 'unit2', phonics: null, shortEn: 'In my bag', shortHe: 'בתוך התיק שלי', hintSound: 'מילה קצרה: בָּאג (b-a-g)', hintContext: 'סוחבים אותו על הגב לבית הספר עם ספרים וקלמר' },
+      { id: 'board', en: 'board', he: 'לוח', emoji: '📋', drawerId: 'u2_school', unitId: 'unit2', phonics: null, shortEn: 'Look at board', shortHe: 'להסתכל על הלוח', hintSound: 'מתחיל ב-b (בּוֹרְד)', hintContext: 'תלוי בקדמת הכיתה והמורה כותבת עליו בטוש' },
+      { id: 'english', en: 'english', he: 'אנגלית', emoji: '🇬🇧', drawerId: 'u2_school', unitId: 'unit2', phonics: 'sh', shortEn: 'We speak English', shortHe: 'אנחנו מדברים אנגלית', hintSound: 'מסתיים בצליל sh (אִינְגְלִישׁ)', hintContext: 'השפה שאנחנו לומדים ומתרגלים עכשיו!' },
+      { id: 'math', en: 'math', he: 'חשבון', emoji: '➗', drawerId: 'u2_school', unitId: 'unit2', phonics: 'th', shortEn: 'I like math', shortHe: 'אני אוהב חשבון', hintSound: 'מסתיים בצליל th עם לשון בין השיניים 👅 (מָאת׳)', hintContext: 'המקצוע שבו מחברים ומחסרים מספרים ותרגילים' }
+    ]
+  },
+  {
+    id: 'u2_family',
+    unitId: 'unit2',
+    title: '👕 מגירה 3 (Unit 2): משפחה, בגדים וגוף',
+    subtitle: '10 מילים · אמא, אבא, אח, אחות, חולצה, נעליים ושעון',
+    words: [
+      { id: 'mother', en: 'mother', he: 'אמא', emoji: '👩', drawerId: 'u2_family', unitId: 'unit2', phonics: 'th', shortEn: 'My good mother', shortHe: 'אמא הטובה שלי', hintSound: 'באמצע יש th קולי עם לשון בין השיניים 👅 (מַאד׳-אֶר)', hintContext: 'ההורה שלנו, mom = ___' },
+      { id: 'father', en: 'father', he: 'אבא', emoji: '👨', drawerId: 'u2_family', unitId: 'unit2', phonics: 'th', shortEn: 'With my father', shortHe: 'עם אבא שלי', hintSound: 'באמצע יש th עם לשון בין השיניים 👅 (פָאד׳-אֶר)', hintContext: 'ההורה שלנו, dad = ___' },
+      { id: 'brother', en: 'brother', he: 'אח', emoji: '👦', drawerId: 'u2_family', unitId: 'unit2', phonics: 'th', shortEn: 'My big brother', shortHe: 'האח הגדול שלי', hintSound: 'מתחיל ב-br ובאמצע th 👅 (בְּרַאד׳-אֶר)', hintContext: 'בן של אמא ואבא במשפחה שלנו' },
+      { id: 'sister', en: 'sister', he: 'אחות', emoji: '👧', drawerId: 'u2_family', unitId: 'unit2', phonics: null, shortEn: 'My little sister', shortHe: 'האחות הקטנה שלי', hintSound: 'מתחיל ב-sis (סִיסְטֶר)', hintContext: 'בת של אמא ואבא במשפחה שלנו' },
+      { id: 'shirt', en: 'shirt', he: 'חולצה', emoji: '👕', drawerId: 'u2_family', unitId: 'unit2', phonics: 'sh', shortEn: 'A blue shirt', shortHe: 'חולצה כחולה', hintSound: 'מתחיל בצליל sh (שֶׁירְט)', hintContext: 'פריט לבוש שלובשים על פלג הגוף העליון' },
+      { id: 'shoes', en: 'shoes', he: 'נעליים', emoji: '👟', drawerId: 'u2_family', unitId: 'unit2', phonics: 'sh', shortEn: 'Put on shoes', shortHe: 'לנעול נעליים', hintSound: 'מתחיל בצליל sh (שׁוּז)', hintContext: 'נועלים אותן על כפות הרגליים לפני שיוצאים מהבית' },
+      { id: 'hat', en: 'hat', he: 'כובע', emoji: '🧢', drawerId: 'u2_family', unitId: 'unit2', phonics: null, shortEn: 'Wear a hat', shortHe: 'לחבוש כובע', hintSound: 'מילה קצרה: הָאט (h-a-t)', hintContext: 'חובשים אותו על הראש בשמש' },
+      { id: 'dress', en: 'dress', he: 'שמלה', emoji: '👗', drawerId: 'u2_family', unitId: 'unit2', phonics: null, shortEn: 'A red dress', shortHe: 'שמלה אדומה', hintSound: 'מתחיל ב-dr (דְרֶס)', hintContext: 'בגד חגיגי ויפה שלובשים למסיבה' },
+      { id: 'watch', en: 'watch', he: 'שעון יד', emoji: '⌚', drawerId: 'u2_family', unitId: 'unit2', phonics: 'ch', shortEn: 'Look at watch', shortHe: 'להסתכל בשעון היד', hintSound: 'מסתיים בצליל ch (וּוֹץ׳)', hintContext: 'עונדים אותו על היד כדי לדעת מה השעה' },
+      { id: 'hand', en: 'hand', he: 'יד', emoji: '✋', drawerId: 'u2_family', unitId: 'unit2', phonics: null, shortEn: 'Wash your hand', shortHe: 'שטוף את היד שלך', hintSound: 'מתחיל ב-h (הָאנְד)', hintContext: 'האיבר עם 5 אצבעות שכותבים בו ושוטפים בסבון' }
+    ]
+  },
+  {
+    id: 'u2_actions',
+    unitId: 'unit2',
+    title: '🚲 מגירה 4 (Unit 2): פעולות, חיות והסביבה',
+    subtitle: '10 מילים · לקרוא, לכתוב, לשחק, לרוץ, חוף ופארק',
+    words: [
+      { id: 'read', en: 'read', he: 'לקרוא', emoji: '📖', drawerId: 'u2_actions', unitId: 'unit2', phonics: null, shortEn: 'Read a book', shortHe: 'לקרוא ספר', hintSound: 'מתחיל ב-r עם ea ארוכה (רִיד)', hintContext: 'מה שעושים עם ספר או סיפור באנגלית' },
+      { id: 'write', en: 'write', he: 'לכתוב', emoji: '✍️', drawerId: 'u2_actions', unitId: 'unit2', phonics: null, shortEn: 'Write a letter', shortHe: 'לכתוב מכתב / אות', hintSound: 'האות w שקטה! נשמע רַייט (wr-i-t-e)', hintContext: 'מה שעושים עם עיפרון במחברת' },
+      { id: 'play', en: 'play', he: 'לשחק', emoji: '⚽', drawerId: 'u2_actions', unitId: 'unit2', phonics: null, shortEn: 'Play with friends', shortHe: 'לשחק עם חברים', hintSound: 'מתחיל ב-pl (פְּלֵיי)', hintContext: 'מה שעושים בהפסקה עם כדור או משחק' },
+      { id: 'run', en: 'run', he: 'לרוץ', emoji: '🏃', drawerId: 'u2_actions', unitId: 'unit2', phonics: null, shortEn: 'Run very fast', shortHe: 'לרוץ מהר מאוד', hintSound: 'מילה קצרה: רַאן (r-u-n)', hintContext: 'להתקדם מהר מאוד ברגליים בשיעור ספורט' },
+      { id: 'sleep', en: 'sleep', he: 'לישון', emoji: '😴', drawerId: 'u2_actions', unitId: 'unit2', phonics: null, shortEn: 'Sleep at night', shortHe: 'לישון בלילה', hintSound: 'מתחיל ב-sl עם ee ארוכה (סְלִיפּ)', hintContext: 'עוצמים עיניים במיטה בלילה כדי לנוח' },
+      { id: 'open', en: 'open', he: 'לפתוח', emoji: '🔓', drawerId: 'u2_actions', unitId: 'unit2', phonics: null, shortEn: 'Open the door', shortHe: 'לפתוח את הדלת', hintSound: 'מתחיל ב-o (אוֹפֶּן)', hintContext: 'ההפך מלסגור: ___ your book' },
+      { id: 'close', en: 'close', he: 'לסגור', emoji: '🔒', drawerId: 'u2_actions', unitId: 'unit2', phonics: null, shortEn: 'Close your book', shortHe: 'סגור את הספר שלך', hintSound: 'מתחיל ב-cl (קְלוֹז)', hintContext: 'ההפך מלפתוח (open)' },
+      { id: 'beach', en: 'beach', he: 'חוף ים', emoji: '🏖️', drawerId: 'u2_actions', unitId: 'unit2', phonics: 'ch', shortEn: 'At the beach', shortHe: 'בחוף הים', hintSound: 'מסתיים בצליל ch (בִּיץ׳)', hintContext: 'מקום עם חול, גלים וים שבונים בו ארמונות בחול' },
+      { id: 'park', en: 'park', he: 'פארק / גן', emoji: '🌳', drawerId: 'u2_actions', unitId: 'unit2', phonics: null, shortEn: 'Walk in park', shortHe: 'לטייל בפארק', hintSound: 'נשמע כמו בעברית: פָּארְק', hintContext: 'מקום ירוק עם דשא, עצים ומתקנים בחוץ' },
+      { id: 'bird', en: 'bird', he: 'ציפור', emoji: '🐦', drawerId: 'u2_actions', unitId: 'unit2', phonics: null, shortEn: 'A small bird', shortHe: 'ציפור קטנה', hintSound: 'מתחיל ב-b (בֶּירְד)', hintContext: 'בעל חיים עם כנפיים ומקור שעף בשמיים' }
+    ]
   }
 ];
 
@@ -124,6 +202,7 @@ const ALL_WORDS = DRAWERS.flatMap(d => d.words);
 const CHUNKS_DRILLS = [
   {
     id: 'chunk-1',
+    unitId: 'unit1',
     chunkTitle: "I'm hungry / I'm thirsty",
     promptHe: 'אתם ממש רעבים ורוצים כריך. איך תגידו זאת באנגלית?',
     sentenceEn: "___! I want a sandwich.",
@@ -134,6 +213,7 @@ const CHUNKS_DRILLS = [
   },
   {
     id: 'chunk-2',
+    unitId: 'unit1',
     chunkTitle: "What do you want? I want...",
     promptHe: 'חבר שואל אתכם במסיבה: "What do you want?" (מה אתם רוצים?). מה תענו?',
     sentenceEn: "___ cheese and chips.",
@@ -144,6 +224,7 @@ const CHUNKS_DRILLS = [
   },
   {
     id: 'chunk-3',
+    unitId: 'unit1',
     chunkTitle: "What do you need? I need...",
     promptHe: 'אנחנו מכינים סלט במטבח. השלימו את השאלה והתשובה: "מה אתה צריך? אני צריך עגבנייה."',
     sentenceEn: "What do you need? ___ a tomato.",
@@ -154,6 +235,7 @@ const CHUNKS_DRILLS = [
   },
   {
     id: 'chunk-4',
+    unitId: 'unit1',
     chunkTitle: "put (something) somewhere",
     promptHe: 'איך מבקשים באנגלית: "שים את הגבינה על השולחן"?',
     sentenceEn: "___ the cheese on the table.",
@@ -164,6 +246,7 @@ const CHUNKS_DRILLS = [
   },
   {
     id: 'chunk-5',
+    unitId: 'unit1',
     chunkTitle: "What is your favorite...? My favorite... is...",
     promptHe: 'שואלים אתכם: "What is your favorite food?" (מה האוכל האהוב עליכם?). איך תתחילו את התשובה?',
     sentenceEn: "___ is chocolate!",
@@ -174,6 +257,7 @@ const CHUNKS_DRILLS = [
   },
   {
     id: 'chunk-6',
+    unitId: 'unit1',
     chunkTitle: "What time is it? It is ___ o'clock",
     promptHe: 'שואלים אתכם: "What time is it?" (מה השעה?), והשעון מראה 12:00. מה תענו?',
     sentenceEn: "___ twelve o'clock.",
@@ -184,6 +268,7 @@ const CHUNKS_DRILLS = [
   },
   {
     id: 'chunk-7',
+    unitId: 'unit1',
     chunkTitle: "Yes, I do. / No, I don't.",
     promptHe: 'שואלים אתכם: "Do you want fish?" ואתם דווקא כן רוצים! מה התשובה המתאימה?',
     sentenceEn: "Do you want fish? ___",
@@ -194,6 +279,7 @@ const CHUNKS_DRILLS = [
   },
   {
     id: 'chunk-8',
+    unitId: 'unit1',
     chunkTitle: "Yes, I do. / No, I don't.",
     promptHe: 'שואלים אתכם: "Do you want onion in your milkshake?" (בצל במילקשייק?! לא תודה!). מה תענו?',
     sentenceEn: "Do you want onion? ___",
@@ -204,6 +290,7 @@ const CHUNKS_DRILLS = [
   },
   {
     id: 'chunk-9',
+    unitId: 'unit1',
     chunkTitle: "What day is it today? Today is...",
     promptHe: 'שואלים אתכם: "What day is it today?" (איזה יום היום?). השלימו את התשובה:',
     sentenceEn: "___ Sunday.",
@@ -214,6 +301,7 @@ const CHUNKS_DRILLS = [
   },
   {
     id: 'chunk-10',
+    unitId: 'unit1',
     chunkTitle: "Yesterday was...",
     promptHe: 'איך אומרים באנגלית: "אתמול היה יום שבת"?',
     sentenceEn: "___ Saturday.",
@@ -224,6 +312,7 @@ const CHUNKS_DRILLS = [
   },
   {
     id: 'chunk-11',
+    unitId: 'unit1',
     chunkTitle: "Tomorrow will be...",
     promptHe: 'איך אומרים באנגלית: "מחר יהיה יום שני"?',
     sentenceEn: "___ Monday.",
@@ -234,6 +323,7 @@ const CHUNKS_DRILLS = [
   },
   {
     id: 'chunk-12',
+    unitId: 'unit1',
     chunkTitle: "capital letter",
     promptHe: 'באיזו אות חייבים להתחיל את שמות ימות השבוע באנגלית (כמו Sunday, Monday)?',
     sentenceEn: "Start days with a ___.",
@@ -244,6 +334,7 @@ const CHUNKS_DRILLS = [
   },
   {
     id: 'chunk-13',
+    unitId: 'unit1',
     chunkTitle: "I'm thirsty + Drink water",
     promptHe: 'רצתם בחצר ואתם ממש צמאים למים קרים. מה תגידו?',
     sentenceEn: "___! Drink cold water.",
@@ -254,6 +345,7 @@ const CHUNKS_DRILLS = [
   },
   {
     id: 'chunk-14',
+    unitId: 'unit1',
     chunkTitle: "Share + Make a sandwich",
     promptHe: 'איך נציע לחבר: "נכין כריך ונחלוק עוגייה"?',
     sentenceEn: "Make a sandwich and ___ a cookie.",
@@ -261,6 +353,139 @@ const CHUNKS_DRILLS = [
     choices: ["share", "wash", "thirteen", "sleep"],
     fullSpeakEn: "Share a cookie",
     hint: "לחלוק/לשתף באנגלית = share (מתחיל ב-sh)"
+  },
+  // Unit 2 Sentence & Chunk Drills (12 drills)
+  {
+    id: 'u2-chunk-1',
+    unitId: 'unit2',
+    chunkTitle: "Where is the...? It is on...",
+    promptHe: 'שואלים אתכם: "איפה הספר?" והוא נמצא על המדף. השלימו את המשפט:',
+    sentenceEn: "Where is the book? It is ___.",
+    targetAnswer: "on the shelf",
+    choices: ["on the shelf", "drink cold water", "yesterday was", "yes, I do"],
+    fullSpeakEn: "Where is the book? It is on the shelf.",
+    hint: "על המדף = on the shelf (shelf מתחיל בצליל sh)"
+  },
+  {
+    id: 'u2-chunk-2',
+    unitId: 'unit2',
+    chunkTitle: "Where is the...? It is under...",
+    promptHe: 'שואלים אתכם: "איפה התיק?" והוא נמצא מתחת לכיסא. השלימו את המשפט:',
+    sentenceEn: "Where is the bag? It is ___.",
+    targetAnswer: "under the chair",
+    choices: ["under the chair", "tomorrow will be", "eat hot chicken", "twelve o'clock"],
+    fullSpeakEn: "Where is the bag? It is under the chair.",
+    hint: "מתחת לכיסא = under the chair (chair מתחיל בצליל ch)"
+  },
+  {
+    id: 'u2-chunk-3',
+    unitId: 'unit2',
+    chunkTitle: "I can... / Can you...?",
+    promptHe: 'איך אומרים באנגלית: "אני יכול לקרוא ולכתוב אנגלית"?',
+    sentenceEn: "I can ___ English.",
+    targetAnswer: "read and write",
+    choices: ["read and write", "sleep in bath", "shirt and shoes", "yesterday was"],
+    fullSpeakEn: "I can read and write English.",
+    hint: "לקרוא ולכתוב = read and write"
+  },
+  {
+    id: 'u2-chunk-4',
+    unitId: 'unit2',
+    chunkTitle: "Can you...?",
+    promptHe: 'חם בכיתה ואתם רוצים לבקש מחבר: "האם אתה יכול לפתוח את החלון?"',
+    sentenceEn: "Can you ___?",
+    targetAnswer: "open the window",
+    choices: ["open the window", "wear a hat", "drink a pencil", "eat a book"],
+    fullSpeakEn: "Can you open the window?",
+    hint: "לפתוח את החלון = open the window"
+  },
+  {
+    id: 'u2-chunk-5',
+    unitId: 'unit2',
+    chunkTitle: "There is a... in my room",
+    promptHe: 'איך מתארים באנגלית: "יש מיטה ומנורה בחדר שלי"?',
+    sentenceEn: "There is ___ in my room.",
+    targetAnswer: "a bed and a lamp",
+    choices: ["a bed and a lamp", "a beach and a park", "a school and a shop", "yesterday and today"],
+    fullSpeakEn: "There is a bed and a lamp in my room.",
+    hint: "מיטה ומנורה = a bed and a lamp"
+  },
+  {
+    id: 'u2-chunk-6',
+    unitId: 'unit2',
+    chunkTitle: "This is my...",
+    promptHe: 'אתם מציגים את המשפחה שלכם בתמונה: "אלה אמא, אבא, אח ואחות שלי."',
+    sentenceEn: "This is my ___.",
+    targetAnswer: "mother, father, brother and sister",
+    choices: ["mother, father, brother and sister", "window, door, lamp and floor", "pencil, book, bag and board", "shirt, shoes, hat and dress"],
+    fullSpeakEn: "This is my mother, father, brother and sister.",
+    hint: "בני המשפחה הם mother, father, brother and sister (שימו לב לצליל th ב-mother, father, brother!)"
+  },
+  {
+    id: 'u2-chunk-7',
+    unitId: 'unit2',
+    chunkTitle: "I wear...",
+    promptHe: 'איך אומרים באנגלית: "אני לובש חולצה כחולה, כובע ונעליים"?',
+    sentenceEn: "I wear ___, a hat and shoes.",
+    targetAnswer: "a blue shirt",
+    choices: ["a blue shirt", "a small bird", "a big house", "a good pupil"],
+    fullSpeakEn: "I wear a blue shirt, a hat and shoes.",
+    hint: "חולצה כחולה = a blue shirt (shirt מתחיל בצליל sh)"
+  },
+  {
+    id: 'u2-chunk-8',
+    unitId: 'unit2',
+    chunkTitle: "Classroom actions",
+    promptHe: 'המורה מבקשת בכיתה: "שבו על הכיסא והסתכלו על הלוח."',
+    sentenceEn: "Sit on the chair and ___.",
+    targetAnswer: "look at the board",
+    choices: ["look at the board", "sleep in the bath", "run in the park", "swim at the beach"],
+    fullSpeakEn: "Sit on the chair and look at the board.",
+    hint: "להסתכל על הלוח = look at the board"
+  },
+  {
+    id: 'u2-chunk-9',
+    unitId: 'unit2',
+    chunkTitle: "Classroom actions",
+    promptHe: 'איך אומרים באנגלית: "פתחו את המחברת שלכם וכתבו בעיפרון"?',
+    sentenceEn: "Open your notebook and ___.",
+    targetAnswer: "write with a pencil",
+    choices: ["write with a pencil", "close the window", "wear a red dress", "walk in the park"],
+    fullSpeakEn: "Open your notebook and write with a pencil.",
+    hint: "לכתוב בעיפרון = write with a pencil"
+  },
+  {
+    id: 'u2-chunk-10',
+    unitId: 'unit2',
+    chunkTitle: "Places & verbs",
+    promptHe: 'איך אומרים באנגלית: "אנחנו הולכים לבית הספר בבוקר"?',
+    sentenceEn: "We ___ in the morning.",
+    targetAnswer: "go to school",
+    choices: ["go to school", "sleep in bed", "close the book", "turn on lamp"],
+    fullSpeakEn: "We go to school in the morning.",
+    hint: "ללכת לבית הספר = go to school"
+  },
+  {
+    id: 'u2-chunk-11',
+    unitId: 'unit2',
+    chunkTitle: "Places & verbs",
+    promptHe: 'איך אומרים באנגלית: "אנחנו רצים בפארק ומשחקים בחוף הים"?',
+    sentenceEn: "We run in the park and ___.",
+    targetAnswer: "play at the beach",
+    choices: ["play at the beach", "write on the board", "clean the floor", "ask the teacher"],
+    fullSpeakEn: "We run in the park and play at the beach.",
+    hint: "לשחק בחוף הים = play at the beach (beach מסתיים בצליל ch)"
+  },
+  {
+    id: 'u2-chunk-12',
+    unitId: 'unit2',
+    chunkTitle: "Places & verbs",
+    promptHe: 'איך אומרים באנגלית: "שטפו את הידיים שלכם באמבטיה"?',
+    sentenceEn: "Wash your hands ___.",
+    targetAnswer: "in the bath",
+    choices: ["in the bath", "on the shelf", "with a pencil", "at the board"],
+    fullSpeakEn: "Wash your hands in the bath.",
+    hint: "בתוך האמבטיה = in the bath (bath מסתיים בצליל th 👅)"
   }
 ];
 

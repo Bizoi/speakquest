@@ -123,6 +123,32 @@ h1, h2, h3, .question-prompt {
   cursor: pointer;
 }
 
+/* Unit Switcher */
+.unit-switcher {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.unit-btn {
+  flex: 1;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--border-color);
+  background: var(--bg-card);
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+  color: var(--text-main);
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.unit-btn.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #ffffff;
+}
+
 /* Priority Tabs */
 .mode-tabs {
   display: grid;

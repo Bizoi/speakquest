@@ -2,6 +2,7 @@
   const STORAGE_KEY = 'sandwich_party_progress_v1';
 
   const defaultState = () => ({
+    currentUnit: 'unit1',
     mode: 'vocab',
     wordMastery: {}, // { [wordId]: { roundA: false, roundB: false, roundC: false, mastered: false } }
     reviewQueue: [], // [{ key: 'vocab:cheese', type: 'vocab', id: 'cheese', label: 'cheese — גבינה', reason: 'טעות/רמז' }]
@@ -15,6 +16,20 @@
   let mediaRecorder = null;
   let audioChunks = [];
   let recognitionInstance = null;
+
+  function getActiveDrawers() {
+    const unit = state.currentUnit || 'unit1';
+    return DRAWERS.filter(d => (d.unitId || 'unit1') === unit);
+  }
+
+  function getActiveWords() {
+    return getActiveDrawers().flatMap(d => d.words);
+  }
+
+  function getActiveChunks() {
+    const unit = state.currentUnit || 'unit1';
+    return CHUNKS_DRILLS.filter(c => (c.unitId || 'unit1') === unit);
+  }
 
   function loadState() {
     try {
@@ -63,14 +78,26 @@
   }
 
   function updateHeaderStats() {
-    const masteredCount = ALL_WORDS.filter(w => getWordMastery(w.id).mastered).length;
+    const unitWords = getActiveWords();
+    const unitMastered = unitWords.filter(w => getWordMastery(w.id).mastered).length;
+    const totalMastered = ALL_WORDS.filter(w => getWordMastery(w.id).mastered).length;
     const statMastered = document.getElementById('stat-mastered');
     const reviewCount = document.getElementById('review-count');
     if (statMastered) {
-      statMastered.textContent = `✅ נלמדו באמת: ${masteredCount} / ${ALL_WORDS.length}`;
+      statMastered.textContent = `✅ נלמדו ביחידה: ${unitMastered}/${unitWords.length} (סה"כ: ${totalMastered}/${ALL_WORDS.length})`;
     }
     if (reviewCount) {
       reviewCount.textContent = String(state.reviewQueue.length);
+    }
+    const vocabSub = document.querySelector('#tab-vocab .mode-tab-sub');
+    if (vocabSub) {
+      const drawersCount = getActiveDrawers().length;
+      vocabSub.textContent = `${unitWords.length} מילים ב-${drawersCount} מגירות · אימות משולש + דיבור`;
+    }
+    const chunksSub = document.querySelector('#tab-chunks .mode-tab-sub');
+    if (chunksSub) {
+      const chunksCount = getActiveChunks().length;
+      chunksSub.textContent = `${chunksCount} תבניות תקשורת ומשפטים קצרים`;
     }
   }
 
@@ -442,7 +469,8 @@
       `;
     }
 
-    const drawersHtml = DRAWERS.map(drawer => {
+    const activeDrawers = getActiveDrawers();
+    const drawersHtml = activeDrawers.map(drawer => {
       const total = drawer.words.length;
       const mastered = drawer.words.filter(w => getWordMastery(w.id).mastered).length;
       const pct = Math.round((mastered / total) * 100);
@@ -1217,12 +1245,13 @@
       };
     }
 
-    const idx = activeSession.index % CHUNKS_DRILLS.length;
-    const drill = CHUNKS_DRILLS[idx];
+    const activeChunks = getActiveChunks();
+    const idx = activeSession.index % activeChunks.length;
+    const drill = activeChunks[idx];
 
     if (activeSession.speakingStep) {
       renderSpeakingCard(container, {
-        topTitle: `1B. 🥪 תבניות ושיחה (${idx + 1} / ${CHUNKS_DRILLS.length})`,
+        topTitle: `1B. 🥪 תבניות ושיחה (${idx + 1} / ${activeChunks.length})`,
         subTitle: `🎤 הקראה של הילד ובקרה שמקריא נכון (כל 4 שאלות): ${drill.chunkTitle}`,
         emoji: '🗣️',
         phraseEn: drill.fullSpeakEn,
@@ -1230,14 +1259,14 @@
         onPass: () => {
           activeSession.speakingStep = false;
           activeSession.questionsSinceSpeak = 0;
-          activeSession.index = (activeSession.index + 1) % CHUNKS_DRILLS.length;
+          activeSession.index = (activeSession.index + 1) % activeChunks.length;
           render();
         },
         onStruggle: () => {
           addToReviewQueue('chunk', drill.id, drill.chunkTitle, 'חיזוק הגייה של תבנית שיחה');
           activeSession.speakingStep = false;
           activeSession.questionsSinceSpeak = 0;
-          activeSession.index = (activeSession.index + 1) % CHUNKS_DRILLS.length;
+          activeSession.index = (activeSession.index + 1) % activeChunks.length;
           render();
         },
         onExit: () => {
@@ -1271,7 +1300,7 @@
             </div>
           </div>
           <span class="speak-cadence-badge">🎤 הקראה בקול: כל 4 שאלות (שאלה ${activeSession.questionsSinceSpeak}/4)</span>
-          <span class="mastery-badge">שאלה ${idx + 1} מתוך ${CHUNKS_DRILLS.length}</span>
+          <span class="mastery-badge">שאלה ${idx + 1} מתוך ${activeChunks.length}</span>
         </div>
 
         <div class="target-showcase">
@@ -1329,7 +1358,7 @@
               activeSession.speakingStep = true;
               activeSession.questionsSinceSpeak = 0;
             } else {
-              activeSession.index = (activeSession.index + 1) % CHUNKS_DRILLS.length;
+              activeSession.index = (activeSession.index + 1) % activeChunks.length;
             }
             render();
           });
@@ -1529,7 +1558,7 @@
 
   // Priority 2: Phonics Lab (ch / sh / th + 4th distractor)
   function renderPhonicsMode(container) {
-    const phonicsWords = ALL_WORDS.filter(w => w.phonics);
+    const phonicsWords = getActiveWords().filter(w => w.phonics);
     if (!activeSession || activeSession.sessionType !== 'phonics') {
       activeSession = {
         sessionType: 'phonics',
@@ -1673,6 +1702,22 @@
     });
   }
 
+  function switchUnit(newUnit) {
+    state.currentUnit = newUnit;
+    activeSession = null;
+    syncUnitButtons();
+    saveState();
+    render();
+  }
+
+  function syncUnitButtons() {
+    const unit = state.currentUnit || 'unit1';
+    document.querySelectorAll('.unit-btn').forEach(btn => {
+      const u = btn.getAttribute('data-unit');
+      btn.classList.toggle('active', u === unit);
+    });
+  }
+
   function switchMode(newMode) {
     state.mode = newMode;
     activeSession = null;
@@ -1709,6 +1754,13 @@
   }
 
   function init() {
+    document.querySelectorAll('.unit-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const u = btn.getAttribute('data-unit');
+        if (u) switchUnit(u);
+      });
+    });
+
     document.querySelectorAll('.mode-tab').forEach(tab => {
       tab.addEventListener('click', () => {
         const m = tab.getAttribute('data-mode');
@@ -1734,12 +1786,14 @@
           localStorage.removeItem(STORAGE_KEY);
           state = defaultState();
           activeSession = null;
+          syncUnitButtons();
           syncTabButtons();
           render();
         }
       });
     }
 
+    syncUnitButtons();
     syncTabButtons();
     render();
   }
