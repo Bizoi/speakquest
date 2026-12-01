@@ -1,63 +1,173 @@
 /* SpeakQuest V2 — מבצע חילוץ החללית של קוסמו */
 
 const CURRICULUM = {
-  g2: {
-    label: 'כיתה ב׳',
+  g2_u1: {
+    label: 'כיתות ב׳–ג׳ — Unit 1',
     words: [
       { id: 'cat', en: 'cat', he: 'חתול', emoji: '🐱', phonetic: 'קאט (ca-t)', partialSim: 'ca', fact: '🐱 הידעתם? לחתולים יש 32 שרירים בכל אוזן והם יכולים לסובב אותן כמו רדאר של חללית!' },
       { id: 'dog', en: 'dog', he: 'כלב', emoji: '🐶', phonetic: 'דוג (do-g)', partialSim: 'do', fact: '🐶 הידעתם? טביעת האף של כל כלב היא ייחודית בעולם — בדיוק כמו טביעת אצבע של אסטרונאוט!' },
+      { id: 'fish', en: 'fish', he: 'דג', emoji: '🐟', phonetic: 'פִיש (fi-sh)', partialSim: 'fi', fact: '🐟 הידעתם? יש דגים מעופפים שיכולים לדאות מעל פני המים למרחק של 200 מטרים!' },
+      { id: 'bird', en: 'bird', he: 'ציפור', emoji: '🐦', phonetic: 'בֶּרְד (bir-d)', partialSim: 'bir', fact: '🐦 הידעתם? יש ציפורים שיכולות לישון תוך כדי תעופה בשמיים!' },
+      { id: 'frog', en: 'frog', he: 'צפרדע', emoji: '🐸', phonetic: 'פְרוֹג (fro-g)', partialSim: 'fro', fact: '🐸 הידעתם? צפרדעים שותות מים דרך העור שלהן ולא דרך הפה!' },
+      { id: 'lion', en: 'lion', he: 'אריה', emoji: '🦁', phonetic: 'לַאי-וֹן (li-on)', partialSim: 'lio', fact: '🦁 הידעתם? שאגה של אריה אפשר לשמוע ממרחק של 8 קילומטרים!' },
       { id: 'red', en: 'red', he: 'אדום', emoji: '🔴', phonetic: 'רֶד (re-d)', partialSim: 're', fact: '🔴 הידעתם? כוכב הלכת מאדים נקרא "הכוכב האדום" (The Red Planet) בגלל אבק ברזל על פניו!' },
       { id: 'blue', en: 'blue', he: 'כחול', emoji: '🔵', phonetic: 'בּלוּ (bl-ue)', partialSim: 'bu', fact: '🔵 הידעתם? כדור הארץ נראה כמו גולה כחולה מהחלל כי רובו מכוסה באוקיינוסים!' },
-      { id: 'sun', en: 'sun', he: 'שמש', emoji: '☀️', phonetic: 'סַאן (su-n)', partialSim: 'su', fact: '☀️ הידעתם? לאור מהשמש לוקח בדיוק 8 דקות ו-20 שניות להגיע בחללית לכדור הארץ!' },
+      { id: 'green', en: 'green', he: 'ירוק', emoji: '🟢', phonetic: 'גְרִין (gr-een)', partialSim: 'gree', fact: '🟢 הידעתם? העין האנושית מבחינה ביותר גוונים של ירוק מכל צבע אחר!' },
+      { id: 'yellow', en: 'yellow', he: 'צהוב', emoji: '🟡', phonetic: 'יֶלוֹ (yel-low)', partialSim: 'yelo', fact: '🟡 הידעתם? השמש שלנו נראית צהובה מכדור הארץ, אבל מהחלל היא בעצם לבנה!' },
+      { id: 'pink', en: 'pink', he: 'ורוד', emoji: '🩷', phonetic: 'פִּינְק (pin-k)', partialSim: 'pin', fact: '🩷 הידעתם? ציפורי הפלמינגו נולדות אפורות והופכות לוורודות בגלל האוכל שלהן!' },
+      { id: 'one', en: 'one', he: 'אחת (1)', emoji: '1️⃣', phonetic: 'וואן (o-ne)', partialSim: 'on', fact: '1️⃣ הידעתם? לכדור הארץ יש רק ירח טבעי אחד שמקיף אותו!' },
+      { id: 'two', en: 'two', he: 'שתיים (2)', emoji: '2️⃣', phonetic: 'טוּ (t-wo)', partialSim: 'to', fact: '2️⃣ הידעתם? לכוכב הלכת מאדים יש שני ירחים קטנים בשם פובוס ודיימוס!' },
       { id: 'three', en: 'three', he: 'שלוש (3)', emoji: '3️⃣', phonetic: 'ת׳רי (th-ree)', partialSim: 'tree', fact: '3️⃣ הידעתם? לתמנון יש שלושה לבבות (Three hearts)!' },
-      { id: 'mom', en: 'mom', he: 'אמא', emoji: '👩', phonetic: 'מָאם (mo-m)', partialSim: 'mo', fact: '👩 הידעתם? כמעט בכל השפות בעולם המילה לאמא מתחילה בצליל מ׳!' },
-      { id: 'fish', en: 'fish', he: 'דג', emoji: '🐟', phonetic: 'פִיש (fi-sh)', partialSim: 'fi', fact: '🐟 הידעתם? יש דגים מעופפים שיכולים לדאות מעל פני המים למרחק של 200 מטרים!' }
+      { id: 'five', en: 'five', he: 'חמש (5)', emoji: '5️⃣', phonetic: 'פַייב (fi-ve)', partialSim: 'fiv', fact: '5️⃣ הידעתם? לכוכב ים יש בדרך כלל חמש זרועות!' },
+      { id: 'seven', en: 'seven', he: 'שבע (7)', emoji: '7️⃣', phonetic: 'סֶבֶן (sev-en)', partialSim: 'sevn', fact: '7️⃣ הידעתם? בקשת בענן יש שבעה צבעים עיקריים!' },
+      { id: 'eight', en: 'eight', he: 'שמונה (8)', emoji: '8️⃣', phonetic: 'אֵייט (eigh-t)', partialSim: 'eit', fact: '8️⃣ הידעתם? במערכת השמש שלנו יש שמונה כוכבי לכת!' },
+      { id: 'nine', en: 'nine', he: 'תשע (9)', emoji: '9️⃣', phonetic: 'נַיין (ni-ne)', partialSim: 'nin', fact: '9️⃣ הידעתם? משחק בייסבול רגיל נמשך תשעה סיבובים!' },
+      { id: 'ten', en: 'ten', he: 'עשר (10)', emoji: '🔟', phonetic: 'טֶן (te-n)', partialSim: 'te', fact: '🔟 הידעתם? הספירה לאחור לפני שיגור חללית תמיד מתחילה מעשר!' },
+      { id: 'sun', en: 'sun', he: 'שמש', emoji: '☀️', phonetic: 'סַאן (su-n)', partialSim: 'su', fact: '☀️ הידעתם? לאור מהשמש לוקח בדיוק 8 דקות ו-20 שניות להגיע בחללית לכדור הארץ!' },
+      { id: 'star', en: 'star', he: 'כוכב', emoji: '⭐', phonetic: 'סְטָאר (st-ar)', partialSim: 'sta', fact: '⭐ הידעתם? בלילה בהיר אפשר לראות בשמיים אלפי כוכבים נוצצים!' },
+      { id: 'football', en: 'football', he: 'כדורגל', emoji: '⚽', phonetic: 'פוּט-בּוֹל (foot-ball)', partialSim: 'futbal', fact: '⚽ הידעתם? כדורגל הוא ענף הספורט הפופולרי ביותר בעולם!' },
+      { id: 'game', en: 'game', he: 'משחק', emoji: '🎮', phonetic: 'גֵיים (ga-me)', partialSim: 'gam', fact: '🎮 הידעתם? האסטרונאוטים בתחנת החלל משחקים לפעמים משחקי חשיבה בזמן הפנוי!' },
+      { id: 'friend', en: 'friend', he: 'חבר', emoji: '🤝', phonetic: 'פְרֶנְד (frien-d)', partialSim: 'frend', fact: '🤝 הידעתם? גם לווייתנים ודולפינים יוצרים חברויות לכל החיים!' },
+      { id: 'name', en: 'name', he: 'שם', emoji: '🏷️', phonetic: 'נֵיים (na-me)', partialSim: 'nam', fact: '🏷️ הידעתם? לכל חללית ומעבורת של נאס"א יש שם מיוחד משלה!' },
+      { id: 'Israel', en: 'Israel', he: 'ישראל', emoji: '🇮🇱', phonetic: 'יִזְ-רָאֵל (Is-ra-el)', partialSim: 'izrael', fact: '🇮🇱 הידעתם? ישראל בנתה ושיגרה לחלל לוויינים ואת החללית בראשית!' }
     ],
     sentences: [
-      { id: 'g2_s1', en: 'The cat is red', he: 'החתול הוא אדום', words: ['The', 'cat', 'is', 'red'], partialSim: 'The cat red' },
-      { id: 'g2_s2', en: 'I see a blue fish', he: 'אני רואה דג כחול', words: ['I', 'see', 'a', 'blue', 'fish'], partialSim: 'I see blue fish' },
-      { id: 'g2_s3', en: 'My dog is happy', he: 'הכלב שלי שמח', words: ['My', 'dog', 'is', 'happy'], partialSim: 'My dog happy' },
-      { id: 'g2_s4', en: 'I see the sun', he: 'אני רואה את השמש', words: ['I', 'see', 'the', 'sun'], partialSim: 'I see sun' }
+      { id: 'u1_s1', en: 'I am seven', he: 'אני בן / בת 7', words: ['I', 'am', 'seven'], partialSim: 'I am 7' },
+      { id: 'u1_s2', en: 'I am eight', he: 'אני בן / בת 8', words: ['I', 'am', 'eight'], partialSim: 'I am 8' },
+      { id: 'u1_s3', en: 'I like football', he: 'אני אוהב כדורגל', words: ['I', 'like', 'football'], partialSim: 'like football' },
+      { id: 'u1_s4', en: 'I am from Israel', he: 'אני מישראל', words: ['I', 'am', 'from', 'Israel'], partialSim: 'from Israel' },
+      { id: 'u1_s5', en: 'What is your name', he: 'איך קוראים לך?', words: ['What', 'is', 'your', 'name'], partialSim: 'your name' },
+      { id: 'u1_s6', en: 'Do you want to play', he: 'אתה רוצה לשחק?', words: ['Do', 'you', 'want', 'to', 'play'], partialSim: 'want to play' },
+      { id: 'u1_s7', en: 'I play with my friend', he: 'אני משחק עם החבר שלי', words: ['I', 'play', 'with', 'my', 'friend'], partialSim: 'play with friend' },
+      { id: 'u1_s8', en: 'I like video games', he: 'אני אוהב משחקי וידאו', words: ['I', 'like', 'video', 'games'], partialSim: 'video games' },
+      { id: 'u1_s9', en: 'This game is fun', he: 'המשחק הזה כיפי', words: ['This', 'game', 'is', 'fun'], partialSim: 'game is fun' },
+      { id: 'u1_s10', en: 'I see a big dog', he: 'אני רואה כלב גדול', words: ['I', 'see', 'a', 'big', 'dog'], partialSim: 'see big dog' }
     ],
     bossQuestions: [
       {
-        id: 'g2_b1',
-        qHe: 'זורג שואל: "איזו חיה נובחת וטסה איתי בחללית?"',
-        qEn: 'Who says woof in the spaceship?',
+        id: 'u1_b1',
+        qHe: 'זורג שואל: "בן או בת כמה את/ה, טייס/ת חלל?"',
+        qEn: 'How old are you?',
         options: [
-          { en: 'The dog', he: 'הכלב' },
-          { en: 'The fish', he: 'הדג' },
-          { en: 'The sun', he: 'השמש' }
+          { en: 'I am eight', he: 'אני בן / בת שמונה' },
+          { en: 'I am blue', he: 'אני כחול' },
+          { en: 'I am football', he: 'אני כדורגל' }
         ],
-        correctEn: 'The dog',
-        partialSim: 'dog',
-        hitQuote: '👾 זורג: "אוי ויי! המגן הראשון שלי נסדק! באמת כלב אומר הב-הב!"'
+        correctEn: 'I am eight',
+        partialSim: 'eight',
+        hitQuote: '👾 זורג: "אוי ויי! המגן הראשון שלי נסדק! איזה גיל נהדר לטוס בחלל!"'
       },
       {
-        id: 'g2_b2',
-        qHe: 'זורג שואל: "באיזה צבע השמיים והים של כדור הארץ?"',
-        qEn: 'What color is the big ocean?',
+        id: 'u1_b2',
+        qHe: 'זורג שואל: "איזה ספורט את/ה אוהב/ת לשחק?"',
+        qEn: 'What sport do you like?',
         options: [
-          { en: 'It is blue', he: 'הוא כחול' },
-          { en: 'It is three', he: 'הוא שלוש' },
-          { en: 'It is mom', he: 'הוא אמא' }
+          { en: 'I like football', he: 'אני אוהב כדורגל' },
+          { en: 'I like yellow', he: 'אני אוהב צהוב' },
+          { en: 'I like frog', he: 'אני אוהב צפרדע' }
         ],
-        correctEn: 'It is blue',
-        partialSim: 'blue',
-        hitQuote: '👾 זורג: "בום! 💥 גם המגן השני התנפץ! נשאר לי רק מגן אחד אחרון!"'
+        correctEn: 'I like football',
+        partialSim: 'like football',
+        hitQuote: '👾 זורג: "בום! 💥 גם המגן השני התנפץ! בעיטה ישר לשער של זורג!"'
       },
       {
-        id: 'g2_b3',
-        qHe: 'זורג שואל: "מה זורח בשמיים ומאיר על החללית ביום?"',
-        qEn: 'What shines in the sky?',
+        id: 'u1_b3',
+        qHe: 'זורג שואל: "מאיזו ארץ הגעתם לחלל?"',
+        qEn: 'Where are you from?',
         options: [
-          { en: 'The sun', he: 'השמש' },
-          { en: 'The cat', he: 'החתול' },
-          { en: 'The red fish', he: 'הדג האדום' }
+          { en: 'I am from Israel', he: 'אני מישראל' },
+          { en: 'I am from sun', he: 'אני מהשמש' },
+          { en: 'I am from seven', he: 'אני משבע' }
         ],
-        correctEn: 'The sun',
-        partialSim: 'sun',
+        correctEn: 'I am from Israel',
+        partialSim: 'from Israel',
         hitQuote: '👾 זורג: "אאאאההה! כל 3 המגנים שלי נשברו! החללית שלכם משוחררת להמריא לחלל! 🚀"'
+      }
+    ]
+  },
+  g2_u2: {
+    label: 'כיתות ב׳–ג׳ — Unit 2',
+    words: [
+      { id: 'pasta', en: 'pasta', he: 'פסטה', emoji: '🍝', phonetic: 'פָּסְ-טָה (pas-ta)', partialSim: 'past', fact: '🍝 הידעתם? יש בעולם יותר מ-600 צורות שונות של פסטה!' },
+      { id: 'pizza', en: 'pizza', he: 'פיצה', emoji: '🍕', phonetic: 'פִּיצָה (piz-za)', partialSim: 'piza', fact: '🍕 הידעתם? האסטרונאוטים בתחנת החלל אכלו פיצה אמיתית שצפה באוויר!' },
+      { id: 'ice_cream', en: 'ice cream', he: 'גלידה', emoji: '🍦', phonetic: 'אַייס קְרִים (ice-cream)', partialSim: 'ice', fact: '🍦 הידעתם? יש אפילו "גלידת אסטרונאוטים" מיובשת בהקפאה שלא נמסה בחלל!' },
+      { id: 'chocolate', en: 'chocolate', he: 'שוקולד', emoji: '🍫', phonetic: 'צ׳וֹ-קוֹ-לֵייט (cho-co-late)', partialSim: 'choco', fact: '🍫 הידעתם? שוקולד מיוצר מפולי קקאו שגדלים על עצים באזורים טרופיים!' },
+      { id: 'water', en: 'water', he: 'מים', emoji: '💧', phonetic: 'ווֹ-טֶר (wa-ter)', partialSim: 'wate', fact: '💧 הידעתם? בחלל טיפות מים מרחפות כמו כדורי בדולח ואסטרונאוטים שותים אותן עם קשית מיוחדת!' },
+      { id: 'apple', en: 'apple', he: 'תפוח', emoji: '🍎', phonetic: 'אֵפּ-אֶל (ap-ple)', partialSim: 'apel', fact: '🍎 הידעתם? תפוחים צפים במים כי 25% מהנפח של התפוח הוא בכלל אוויר!' },
+      { id: 'milk', en: 'milk', he: 'חלב', emoji: '🥛', phonetic: 'מִילְק (mil-k)', partialSim: 'mil', fact: '🥛 הידעתם? חלב עשיר בסידן שעוזר לשמור על עצמות חזקות גם אצל אסטרונאוטים!' },
+      { id: 'cake', en: 'cake', he: 'עוגה', emoji: '🎂', phonetic: 'קֵייק (ca-ke)', partialSim: 'cak', fact: '🎂 הידעתם? עוגת יום ההולדת העתיקה ביותר הייתה קיימת כבר ביוון העתיקה!' },
+      { id: 'banana', en: 'banana', he: 'בננה', emoji: '🍌', phonetic: 'בָּ-נָא-נָה (ba-na-na)', partialSim: 'banan', fact: '🍌 הידעתם? עצי בננה הם בעצם צמחי העשב הגדולים ביותר בעולם!' },
+      { id: 'money', en: 'money', he: 'כסף', emoji: '💵', phonetic: 'מָא-נִי (mo-ney)', partialSim: 'mony', fact: '💵 הידעתם? לפני המצאת המטבעות והשטרות, אנשים שילמו בצדפים ובמלח!' },
+      { id: 'shop', en: 'shop', he: 'חנות', emoji: '🏪', phonetic: 'שׁוֹפּ (sh-op)', partialSim: 'sho', fact: '🏪 הידעתם? כיום יש חנויות אוטומטיות שבהן רובוטים עוזרים לארוז את הקניות!' },
+      { id: 'please', en: 'please', he: 'בבקשה', emoji: '🙏', phonetic: 'פְּלִיז (pl-ease)', partialSim: 'pleas', fact: '🙏 הידעתם? המילה "בבקשה" היא אחת ממילות הקסם הכי חשובות בכל שפה בעולם!' },
+      { id: 'thank_you', en: 'thank you', he: 'תודה', emoji: '💛', phonetic: 'תֵ׳נְק יוּ (thank-you)', partialSim: 'thank', fact: '💛 הידעתם? אמירת תודה משפרת את מצב הרוח גם אצלכם וגם אצל מי ששומע אותה!' },
+      { id: 'help', en: 'help', he: 'עזרה / לעזור', emoji: '🆘', phonetic: 'הֶלְפּ (hel-p)', partialSim: 'hel', fact: '🆘 הידעתם? צוותי חלל תמיד עובדים ביחד ועוזרים אחד לשני בכל משימה!' },
+      { id: 'bathroom', en: 'bathroom', he: 'שירותים', emoji: '🚻', phonetic: 'בַּאת׳-רוּם (bath-room)', partialSim: 'bath', fact: '🚻 הידעתם? השירותים בתחנת החלל פועלים בעזרת שאיבת אוויר כי אין כוח כבידה!' },
+      { id: 'mom', en: 'mom', he: 'אמא', emoji: '👩', phonetic: 'מָאם (mo-m)', partialSim: 'mo', fact: '👩 הידעתם? כמעט בכל השפות בעולם המילה לאמא מתחילה בצליל מ׳!' },
+      { id: 'dad', en: 'dad', he: 'אבא', emoji: '👨', phonetic: 'דֵאד (da-d)', partialSim: 'da', fact: '👨 הידעתם? זכר פינגווין האבא שומר על הביצה בקור הקוטב במשך חודשיים!' },
+      { id: 'brother', en: 'brother', he: 'אח', emoji: '👦', phonetic: 'בְּרָא-דֶר (bro-ther)', partialSim: 'bro', fact: '👦 הידעתם? האחים רייט היו שני אחים שבנו והטיסו את המטוס הראשון בעולם!' },
+      { id: 'sister', en: 'sister', he: 'אחות', emoji: '👧', phonetic: 'סִיסְ-טֶר (sis-ter)', partialSim: 'sis', fact: '👧 הידעתם? במערכת השמש, כדור הארץ ונוגה מכונים "כוכבי לכת אחיות"!' },
+      { id: 'family', en: 'family', he: 'משפחה', emoji: '👨‍👩‍👧‍👦', phonetic: 'פֵה-מִ-לִי (fa-mi-ly)', partialSim: 'famil', fact: '👨‍👩‍👧‍👦 הידעתם? משפחות של פילים מטיילות ביחד ודואגות לגורים הקטנים!' },
+      { id: 'eyes', en: 'eyes', he: 'עיניים', emoji: '👀', phonetic: 'אַייז (ey-es)', partialSim: 'eye', fact: '👀 הידעתם? העין האנושית ממצמצת כ-15 עד 20 פעמים בכל דקה!' },
+      { id: 'hands', en: 'hands', he: 'ידיים', emoji: '🙌', phonetic: 'הֵנְדְז (han-ds)', partialSim: 'hand', fact: '🙌 הידעתם? בכל כף יד שלנו יש 27 עצמות קטנות שעוזרות לנו לכתוב ולצייר!' },
+      { id: 'mouth', en: 'mouth', he: 'פה', emoji: '👄', phonetic: 'מַאוּת׳ (mou-th)', partialSim: 'mout', fact: '👄 הידעתם? בלשון שבפה שלנו יש אלפי בלוטות טעם זעירות!' },
+      { id: 'nose', en: 'nose', he: 'אף', emoji: '👃', phonetic: 'נוֹז (no-se)', partialSim: 'nos', fact: '👃 הידעתם? האף שלנו יכול להבחין בין יותר מטריליון ריחות שונים!' },
+      { id: 'bed', en: 'bed', he: 'מיטה', emoji: '🛏️', phonetic: 'בֶּד (be-d)', partialSim: 'be', fact: '🛏️ הידעתם? בחלל האסטרונאוטים ישנים בתוך שק שינה שקשור לקיר כדי שלא ירחפו!' },
+      { id: 'box', en: 'box', he: 'קופסה', emoji: '📦', phonetic: 'בּוֹקְס (bo-x)', partialSim: 'bo', fact: '📦 הידעתם? קופסאות של ציוד לחלל מעוצבות כך שלא יתפסו מקום מיותר בחללית!' },
+      { id: 'book', en: 'book', he: 'ספר', emoji: '📖', phonetic: 'בּוּק (boo-k)', partialSim: 'boo', fact: '📖 הידעתם? אסטרונאוטים לוקחים ספרים לתחנת החלל ומקריאים סיפורים לילדים מהחלל!' },
+      { id: 'bag', en: 'bag', he: 'תיק', emoji: '🎒', phonetic: 'בֵּאג (ba-g)', partialSim: 'ba', fact: '🎒 הידעתם? גם לאסטרונאוטים יש תיק מיוחד לכלי עבודה כשהם יוצאים להליכת חלל!' }
+    ],
+    sentences: [
+      { id: 'u2_s1', en: 'I want pasta please', he: 'אני רוצה פסטה, בבקשה', words: ['I', 'want', 'pasta', 'please'], partialSim: 'want pasta' },
+      { id: 'u2_s2', en: 'I want pizza please', he: 'אני רוצה פיצה, בבקשה', words: ['I', 'want', 'pizza', 'please'], partialSim: 'want pizza' },
+      { id: 'u2_s3', en: 'How much is it', he: 'כמה זה עולה?', words: ['How', 'much', 'is', 'it'], partialSim: 'how much' },
+      { id: 'u2_s4', en: 'Can I have water', he: 'אפשר לקבל מים?', words: ['Can', 'I', 'have', 'water'], partialSim: 'have water' },
+      { id: 'u2_s5', en: 'I like ice cream', he: 'אני אוהב גלידה', words: ['I', 'like', 'ice', 'cream'], partialSim: 'like ice cream' },
+      { id: 'u2_s6', en: 'Where is the bathroom', he: 'איפה השירותים?', words: ['Where', 'is', 'the', 'bathroom'], partialSim: 'where bathroom' },
+      { id: 'u2_s7', en: 'Can you help me', he: 'אתה יכול לעזור לי?', words: ['Can', 'you', 'help', 'me'], partialSim: 'help me' },
+      { id: 'u2_s8', en: 'Thank you very much', he: 'תודה רבה מאוד', words: ['Thank', 'you', 'very', 'much'], partialSim: 'thank you' },
+      { id: 'u2_s9', en: 'I am hungry now', he: 'אני רעב עכשיו', words: ['I', 'am', 'hungry', 'now'], partialSim: 'hungry now' },
+      { id: 'u2_s10', en: 'I love my family', he: 'אני אוהב את המשפחה שלי', words: ['I', 'love', 'my', 'family'], partialSim: 'love my family' }
+    ],
+    bossQuestions: [
+      {
+        id: 'u2_b1',
+        qHe: 'זורג שואל: "מה תרצו לאכול במסעדת החלל?"',
+        qEn: 'What do you want to eat?',
+        options: [
+          { en: 'I want pasta please', he: 'אני רוצה פסטה, בבקשה' },
+          { en: 'I want a bed please', he: 'אני רוצה מיטה, בבקשה' },
+          { en: 'I want a nose please', he: 'אני רוצה אף, בבקשה' }
+        ],
+        correctEn: 'I want pasta please',
+        partialSim: 'want pasta',
+        hitQuote: '👾 זורג: "קראק! 💥 המגן הראשון נסדק! איזה נימוסים נהדרים!"'
+      },
+      {
+        id: 'u2_b2',
+        qHe: 'זורג שואל: "מה שואלים בחנות כשרוצים לדעת את המחיר?"',
+        qEn: 'What do you ask at the shop?',
+        options: [
+          { en: 'How much is it', he: 'כמה זה עולה?' },
+          { en: 'Where is my nose', he: 'איפה האף שלי?' },
+          { en: 'I am a banana', he: 'אני בננה' }
+        ],
+        correctEn: 'How much is it',
+        partialSim: 'how much',
+        hitQuote: '👾 זורג: "בזזזט! 💥 המגן השני התפוצץ! אתם קונים חכמים!"'
+      },
+      {
+        id: 'u2_b3',
+        qHe: 'זורג שואל: "איך מבקשים עזרה בנימוס באנגלית?"',
+        qEn: 'How do you ask for help?',
+        options: [
+          { en: 'Can you help me', he: 'אתה יכול לעזור לי?' },
+          { en: 'Can you eat a box', he: 'אתה יכול לאכול קופסה?' },
+          { en: 'Can you sleep in milk', he: 'אתה יכול לישון בחלב?' }
+        ],
+        correctEn: 'Can you help me',
+        partialSim: 'help me',
+        hitQuote: '👾 זורג: "בום טראח! 💥 כל 3 המגנים שלי נשברו! החללית שלכם מוכנה לשיגור! 🚀"'
       }
     ]
   },
@@ -141,11 +251,14 @@ const STORAGE_KEY = 'speakquest_v2_state';
 
 function createDefaultGradeProgress() {
   return {
+    batteryCellsCharged: 0,
+    batteryQIndex: 0,
     chargedWords: {},
     fixedSentences: {},
     bossShieldsBroken: 0,
     bossRoundIndex: 0,
     chestClaimed: null,
+    notifiedBattery: false,
     notifiedStage2: false,
     notifiedStage3: false
   };
@@ -153,6 +266,7 @@ function createDefaultGradeProgress() {
 
 let state = {
   grade: 'g2',
+  g2Unit: 'u1',
   unlockAll: false,
   storyDismissed: false,
   stars: 0,
@@ -166,10 +280,14 @@ let state = {
   s2SentenceIndex: 0,
   s2Assembled: [],
   s3SelectedOptionEn: '',
+  rotatedWords: null,
+  rotatedSentences: null,
+  batteryQuizDeck: null,
   lastRecordedAudioUrl: null,
   lastSpokenTarget: '',
   progress: {
-    g2: createDefaultGradeProgress(),
+    g2_u1: createDefaultGradeProgress(),
+    g2_u2: createDefaultGradeProgress(),
     g4: createDefaultGradeProgress()
   }
 };
@@ -182,8 +300,14 @@ function loadState() {
       state = {
         ...state,
         ...parsed,
+        grade: parsed.grade === 'g4' ? 'g4' : 'g2',
+        g2Unit: parsed.g2Unit === 'u2' ? 'u2' : 'u1',
+        rotatedWords: null,
+        rotatedSentences: null,
+        batteryQuizDeck: null,
         progress: {
-          g2: { ...createDefaultGradeProgress(), ...(parsed.progress?.g2 || {}) },
+          g2_u1: { ...createDefaultGradeProgress(), ...(parsed.progress?.g2_u1 || {}) },
+          g2_u2: { ...createDefaultGradeProgress(), ...(parsed.progress?.g2_u2 || {}) },
           g4: { ...createDefaultGradeProgress(), ...(parsed.progress?.g4 || {}) }
         }
       };
@@ -201,15 +325,81 @@ function saveState() {
   }
 }
 
+function getActiveKey() {
+  if (state.grade === 'g2') {
+    return state.g2Unit === 'u2' ? 'g2_u2' : 'g2_u1';
+  }
+  return 'g4';
+}
+
 function getGradeData() {
-  return CURRICULUM[state.grade];
+  const raw = CURRICULUM[getActiveKey()];
+  return {
+    ...raw,
+    words: state.rotatedWords || raw.words,
+    sentences: state.rotatedSentences || raw.sentences
+  };
 }
 
 function getGradeProg() {
-  return state.progress[state.grade];
+  return state.progress[getActiveKey()];
 }
 
+function shuffleList(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function rerollRotation() {
+  const raw = CURRICULUM[getActiveKey()];
+  state.rotatedWords = shuffleList(raw.words).slice(0, Math.min(8, raw.words.length));
+  state.rotatedSentences = shuffleList(raw.sentences).slice(0, Math.min(4, raw.sentences.length));
+  const quizTargets = shuffleList(raw.words).slice(0, Math.min(6, raw.words.length));
+  state.batteryQuizDeck = quizTargets.map(target => {
+    const distractors = shuffleList(raw.words.filter(w => w.id !== target.id)).slice(0, 3);
+    return {
+      target,
+      choices: shuffleList([target, ...distractors])
+    };
+  });
+  state.s1WordIndex = 0;
+  state.s2SentenceIndex = 0;
+  state.s2Assembled = [];
+  if (document.getElementById('stage1-word-grid')) {
+    renderHUDAndMeter();
+    if (typeof renderBatteryStage === 'function') renderBatteryStage();
+    if (typeof renderStage1 === 'function') renderStage1();
+    if (typeof renderStage2 === 'function') renderStage2();
+  }
+}
+
+function switchV2Unit(u) {
+  if (u !== 'u1' && u !== 'u2') return;
+  state.grade = 'g2';
+  state.g2Unit = u;
+  state.s1WordIndex = 0;
+  state.s2SentenceIndex = 0;
+  state.s2Assembled = [];
+  state.s3SelectedOptionEn = '';
+  rerollRotation();
+  setCosmoSpeech(`עברנו אל ${getGradeData().label}! בואו נטען את הסוללה וגבישי הקול!`);
+  saveState();
+  renderHUDAndMeter();
+  navigateToScreen(state.activeScreen || 'screen-hub');
+}
+
+window.rerollRotation = rerollRotation;
+window.switchV2Unit = switchV2Unit;
+
 /* Counts & Stage Unlock Logic */
+function getBatteryCount() {
+  return Math.min(6, getGradeProg().batteryCellsCharged || 0);
+}
+
 function getCrystalsCount() {
   return Object.keys(getGradeProg().chargedWords).length;
 }
@@ -235,14 +425,16 @@ function isVictoryUnlocked() {
 }
 
 function computeRepairPercent() {
+  const bat = Math.min(6, getBatteryCount());
   const c = Math.min(4, getCrystalsCount());
   const e = Math.min(2, getEnginesCount());
   const b = Math.min(3, getBossBrokenCount());
-  if (c === 4 && e === 2 && b === 3) return 100;
-  const crystalPct = Math.round((c / 4) * 33);
-  const enginePct = Math.round((e / 2) * 33);
-  const bossPct = Math.round((b / 3) * 34);
-  return Math.min(99, crystalPct + enginePct + bossPct);
+  if (bat === 6 && c === 4 && e === 2 && b === 3) return 100;
+  const batPct = Math.round((bat / 6) * 25);
+  const crystalPct = Math.round((c / 4) * 25);
+  const enginePct = Math.round((e / 2) * 25);
+  const bossPct = Math.round((b / 3) * 25);
+  return Math.min(99, batPct + crystalPct + enginePct + bossPct);
 }
 
 /* Strict Levenshtein Speech Examiner */
@@ -401,9 +593,15 @@ function renderHUDAndMeter() {
   document.getElementById('hud-coins').textContent = state.coins;
   document.getElementById('active-grade-label').textContent = getGradeData().label;
 
-  // Grade pill buttons
+  // Grade pill buttons & V2 Unit Bar
   document.getElementById('btn-grade-g2').classList.toggle('active', state.grade === 'g2');
   document.getElementById('btn-grade-g4').classList.toggle('active', state.grade === 'g4');
+  const unitBar = document.getElementById('v2-unit-bar');
+  if (unitBar) unitBar.classList.toggle('hidden', state.grade !== 'g2');
+  const btnU1 = document.getElementById('btn-v2-u1');
+  if (btnU1) btnU1.classList.toggle('active', state.g2Unit === 'u1');
+  const btnU2 = document.getElementById('btn-v2-u2');
+  if (btnU2) btnU2.classList.toggle('active', state.g2Unit === 'u2');
 
   // Teacher override checkbox
   document.getElementById('unlock-all-toggle').checked = state.unlockAll;
@@ -416,6 +614,7 @@ function renderHUDAndMeter() {
   document.getElementById('cosmo-accessory-emoji').textContent = itemObj.emoji;
 
   // Spaceship Repair & Launch Meter (0% - 100%)
+  const battery = Math.min(6, getBatteryCount());
   const crystals = Math.min(4, getCrystalsCount());
   const engines = Math.min(2, getEnginesCount());
   const brokenShields = Math.min(3, getBossBrokenCount());
@@ -426,6 +625,8 @@ function renderHUDAndMeter() {
   document.getElementById('spaceship-meter-fill').style.width = `${pct}%`;
   document.getElementById('spaceship-progressbar').setAttribute('aria-valuenow', String(pct));
 
+  const cpBattery = document.getElementById('cp-battery');
+  if (cpBattery) cpBattery.textContent = `🔋 סוללת מילים: ${battery}/6`;
   document.getElementById('cp-crystals').textContent = `💎 גבישי קול: ${crystals}/4`;
   document.getElementById('cp-engines').textContent = `🔧 מנועי משפט: ${engines}/2`;
   document.getElementById('cp-shields').textContent = `🛡️ מגני זורג שנשברו: ${brokenShields}/3`;
@@ -472,6 +673,8 @@ function renderHUDAndMeter() {
   const s3Open = isStage3Unlocked();
   const vicOpen = isVictoryUnlocked();
 
+  const tabBattery = document.getElementById('tab-battery-count');
+  if (tabBattery) tabBattery.textContent = `${battery}/6`;
   document.getElementById('tab-crystals-count').textContent = `${crystals}/4`;
   document.getElementById('tab-engines-count').textContent = `${engines}/2`;
   document.getElementById('tab-boss-count').textContent = `${remainingShields}🛡️`;
@@ -489,6 +692,15 @@ function renderHUDAndMeter() {
   tabVic.classList.toggle('hidden', !vicOpen);
 
   // Hub Cards
+  const hubProgBat = document.getElementById('hub-progress-battery');
+  if (hubProgBat) hubProgBat.textContent = `🔋 התקדמות: ${battery} / 6 תאי סוללה טעונים`;
+  const hubCardBat = document.getElementById('hub-card-battery');
+  if (hubCardBat) hubCardBat.classList.toggle('completed', battery >= 6);
+  const hubPillBat = document.getElementById('hub-pill-battery');
+  if (hubPillBat) {
+    hubPillBat.textContent = battery >= 6 ? 'הסוללה מלאה! ✅' : 'שלב 0 — פתוח! 🟢';
+  }
+
   const totalWords = getGradeData().words.length;
   document.getElementById('hub-progress-stage1').textContent =
     `💎 התקדמות: ${crystals} / 4 גבישים טעונים (מתוך ${totalWords} מילים)`;
@@ -542,11 +754,117 @@ function navigateToScreen(screenId) {
     tab.classList.toggle('active', tab.dataset.target === screenId);
   });
 
+  if (screenId === 'screen-battery') renderBatteryStage();
   if (screenId === 'screen-stage1') renderStage1();
   if (screenId === 'screen-stage2') renderStage2();
   if (screenId === 'screen-stage3') renderStage3();
   if (screenId === 'screen-victory') renderVictoryScreen();
   saveState();
+}
+
+/* STAGE 0: VOCABULARY BATTERY STAGE */
+function renderBatteryStage() {
+  if (!state.batteryQuizDeck || !state.batteryQuizDeck.length) {
+    rerollRotation();
+  }
+  const prog = getGradeProg();
+  const charged = Math.min(6, prog.batteryCellsCharged || 0);
+  const deck = state.batteryQuizDeck || [];
+  if (!deck.length) return;
+
+  const chargeLabel = document.getElementById('battery-charge-label');
+  if (chargeLabel) {
+    chargeLabel.textContent = `🔋 טעינת סוללת החללית: ${charged} / 6 תאים`;
+  }
+
+  const cellsGrid = document.getElementById('battery-cells-grid');
+  if (cellsGrid) {
+    cellsGrid.innerHTML = Array.from({ length: 6 }, (_, i) => {
+      const isCharged = i < charged;
+      return `<div class="battery-cell ${isCharged ? 'charged' : ''}">${isCharged ? '⚡' : (i + 1)}</div>`;
+    }).join('');
+  }
+
+  const qIdx = (prog.batteryQIndex || 0) % deck.length;
+  const currentQ = deck[qIdx];
+
+  const qBadge = document.getElementById('battery-q-badge');
+  if (qBadge) {
+    qBadge.textContent = `שאלה ${qIdx + 1} מתוך ${deck.length}`;
+  }
+
+  const qPrompt = document.getElementById('battery-q-prompt');
+  if (qPrompt) {
+    qPrompt.textContent = 'הקשיבו למילה באנגלית ובחרו את הפירוש הנכון בעברית:';
+  }
+
+  const qTarget = document.getElementById('battery-q-target');
+  if (qTarget) {
+    qTarget.textContent = currentQ.target.en;
+  }
+
+  const choicesGrid = document.getElementById('battery-choices-grid');
+  if (choicesGrid) {
+    choicesGrid.innerHTML = currentQ.choices.map(choice => `
+      <button type="button" class="battery-choice-btn" data-choice-id="${choice.id}">
+        ${choice.he}
+      </button>
+    `).join('');
+
+    choicesGrid.querySelectorAll('.battery-choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pickedId = btn.dataset.choiceId;
+        const feedbackEl = document.getElementById('feedback-battery');
+        if (pickedId === currentQ.target.id) {
+          if (prog.batteryCellsCharged < 6) {
+            prog.batteryCellsCharged += 1;
+          }
+          state.stars += 1;
+          state.coins += 3;
+          state.streak += 1;
+          prog.batteryQIndex = (qIdx + 1) % deck.length;
+          setCosmoSpeech(`⚡ כל הכבוד! "${currentQ.target.en}" פירושו "${currentQ.target.he}"! טענו תא סוללה (${Math.min(6, prog.batteryCellsCharged)}/6)`);
+          if (feedbackEl) {
+            feedbackEl.className = 'feedback-card stars-3';
+            feedbackEl.innerHTML = `
+              <div class="feedback-header">
+                <strong>⚡ תשובה מדויקת! תא סוללה נטען! (+3 🪙, +1 ⭐)</strong>
+                <span class="stars-display">⭐⭐⭐</span>
+              </div>
+              <div style="margin-top:6px; font-weight:700;">
+                ${currentQ.target.emoji} <span class="ltr">${currentQ.target.en}</span> = ${currentQ.target.he}
+              </div>
+            `;
+          }
+          if (prog.batteryCellsCharged >= 6 && !prog.notifiedBattery) {
+            prog.notifiedBattery = true;
+            showFanfare('🔋⚡ טענתם את כל 6 תאי הסוללה! בואו נמשיך לשלב 1: מערת גבישי הקול!', 'screen-stage1');
+          }
+          saveState();
+          renderHUDAndMeter();
+          renderBatteryStage();
+        } else {
+          state.streak = 0;
+          setCosmoSpeech('🐢 קרוב! הקשיבו למילה באנגלית ונסו לבחור את הפירוש הנכון!');
+          speakEnglish(currentQ.target.en, 0.75);
+          if (feedbackEl) {
+            feedbackEl.className = 'feedback-card stars-1';
+            feedbackEl.innerHTML = `
+              <div class="feedback-header">
+                <strong>🐢 לא בדיוק — בואו נקשיב לאט וננסה שוב!</strong>
+                <span class="stars-display">💡</span>
+              </div>
+              <div style="margin-top:6px;">
+                לחצו על כפתור ההאזנה כדי לשמוע את המילה "<strong class="ltr">${currentQ.target.en}</strong>" ובחרו פירוש אחר.
+              </div>
+            `;
+          }
+          saveState();
+          renderHUDAndMeter();
+        }
+      });
+    });
+  }
 }
 
 function setCosmoSpeech(text) {
@@ -1011,13 +1329,14 @@ function initApp() {
   document.querySelectorAll('.grade-btn[data-grade]').forEach(btn => {
     btn.addEventListener('click', () => {
       const newGrade = btn.dataset.grade;
-      if (!CURRICULUM[newGrade]) return;
+      if (newGrade !== 'g2' && newGrade !== 'g4') return;
       state.grade = newGrade;
       state.s1WordIndex = 0;
       state.s2SentenceIndex = 0;
       state.s2Assembled = [];
       state.s3SelectedOptionEn = '';
-      setCosmoSpeech(`עברנו אל ${CURRICULUM[newGrade].label}! בואו נטען גבישי קול ונתקן את החללית!`);
+      rerollRotation();
+      setCosmoSpeech(`עברנו אל ${getGradeData().label}! בואו נטען את הסוללה וגבישי הקול!`);
       saveState();
       renderHUDAndMeter();
       navigateToScreen(state.activeScreen);
@@ -1029,7 +1348,7 @@ function initApp() {
     state.unlockAll = e.target.checked;
     setCosmoSpeech(
       state.unlockAll
-        ? '🔓 מצב מורה/בדיקה הופעל: כל 3 השלבים ומסך הניצחון פתוחים כעת לבדיקה חופשית!'
+        ? '🔓 מצב מורה/בדיקה הופעל: כל השלבים ומסך הניצחון פתוחים כעת לבדיקה חופשית!'
         : '🔒 מצב התקדמות רגיל הופעל: השלבים נפתחים לפי סדר המשימה.'
     );
     saveState();
@@ -1043,6 +1362,10 @@ function initApp() {
     });
   });
 
+  const btnEnterBattery = document.getElementById('btn-enter-battery');
+  if (btnEnterBattery) {
+    btnEnterBattery.addEventListener('click', () => navigateToScreen('screen-battery'));
+  }
   document.getElementById('btn-enter-stage1').addEventListener('click', () => navigateToScreen('screen-stage1'));
   document.getElementById('btn-enter-stage2').addEventListener('click', () => navigateToScreen('screen-stage2'));
   document.getElementById('btn-enter-stage3').addEventListener('click', () => navigateToScreen('screen-stage3'));
@@ -1050,6 +1373,18 @@ function initApp() {
   document.querySelectorAll('[data-back-hub]').forEach(btn => {
     btn.addEventListener('click', () => navigateToScreen('screen-hub'));
   });
+
+  // Stage 0 (Battery) Controls
+  const btnBatteryListen = document.getElementById('btn-battery-listen');
+  if (btnBatteryListen) {
+    btnBatteryListen.addEventListener('click', () => {
+      const prog = getGradeProg();
+      const deck = state.batteryQuizDeck || [];
+      if (!deck.length) return;
+      const q = deck[(prog.batteryQIndex || 0) % deck.length];
+      speakEnglish(q.target.en, 0.9);
+    });
+  }
 
   // Stage 1 Controls
   document.getElementById('btn-s1-listen-normal').addEventListener('click', () => {
@@ -1206,24 +1541,30 @@ function initApp() {
 
   // Reset & Play Again
   function resetCurrentGradeMission() {
-    state.progress[state.grade] = createDefaultGradeProgress();
+    state.progress[getActiveKey()] = createDefaultGradeProgress();
     state.streak = 0;
     state.turtleShieldActive = false;
     state.s1WordIndex = 0;
     state.s2SentenceIndex = 0;
     state.s2Assembled = [];
+    rerollRotation();
     document.getElementById('fanfare-banner').classList.add('hidden');
+    const fbBat = document.getElementById('feedback-battery');
+    if (fbBat) fbBat.classList.add('hidden');
     saveState();
     renderHUDAndMeter();
+    renderBatteryStage();
     navigateToScreen('screen-hub');
-    setCosmoSpeech('🔄 המשימה אופסה! בואו נטען מחדש 4 גבישי קול ונתקן את החללית של קוסמו!');
+    setCosmoSpeech('🔄 המשימה אופסה! בואו נטען מחדש את הסוללה וגבישי הקול כדי לתקן את החללית של קוסמו!');
   }
 
   document.getElementById('btn-reset-progress').addEventListener('click', resetCurrentGradeMission);
   document.getElementById('btn-victory-play-again').addEventListener('click', resetCurrentGradeMission);
 
   // Initial Render
+  rerollRotation();
   renderHUDAndMeter();
+  renderBatteryStage();
   renderStage1();
   renderStage2();
   renderStage3();
