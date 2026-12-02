@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261130c" />
+  <link rel="stylesheet" href="styles.css?v=20261202a" />
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
@@ -26,7 +26,7 @@
 
     <div class="top-controls">
       <div class="grade-pill-group" role="group" aria-label="בחירת שכבת גיל">
-        <button type="button" class="grade-btn active" data-grade="g2" id="btn-grade-g2">כיתות ב׳–ג׳ 🌟 פתוח! (2 יחידות)</button>
+        <button type="button" class="grade-btn active" data-grade="g2" id="btn-grade-g2">כיתות ב׳–ג׳ 🌟 פתוח! (3 יחידות)</button>
         <button type="button" class="grade-btn" data-grade="g4" id="btn-grade-g4">כיתה ד׳ ⭐ פתוח!</button>
         <button type="button" class="grade-btn locked" disabled title="ייפתח בגרסה המלאה">כיתה ה׳ 🔒</button>
         <button type="button" class="grade-btn locked" disabled title="ייפתח בגרסה המלאה">כיתה ו׳ 🔒</button>
@@ -86,10 +86,13 @@
     <section class="unit-rotation-bar" id="v2-unit-bar" aria-label="בחירת יחידה והגרלת מילים">
       <div class="unit-pills">
         <button type="button" class="v2-unit-btn active" data-unit="u1" id="btn-v2-u1" onclick="window.switchV2Unit && window.switchV2Unit('u1')">
-          🐾 Unit 1 (ב׳–ג׳): להכיר אותי, תחביבים, חיות וצבעים
+          🐾 Unit 1 (ב׳–ג׳): היכרות, תחביבים וחיות <span class="unit-pct-badge" id="pct-v2-u1">0%</span>
         </button>
         <button type="button" class="v2-unit-btn" data-unit="u2" id="btn-v2-u2" onclick="window.switchV2Unit && window.switchV2Unit('u2')">
-          🍝 Unit 2 (ב׳–ג׳): אוכל, קניות, משפחה ויומיום
+          🍝 Unit 2 (ב׳–ג׳): אוכל, קניות ומשפחה <span class="unit-pct-badge" id="pct-v2-u2">0%</span>
+        </button>
+        <button type="button" class="v2-unit-btn" data-unit="u3" id="btn-v2-u3" onclick="window.switchV2Unit && window.switchV2Unit('u3')">
+          ✈️ Unit 3 (ב׳–ג׳): רגשות, פעולות וטיולים <span class="unit-pct-badge" id="pct-v2-u3">0%</span>
         </button>
       </div>
       <button type="button" class="btn btn-gold" id="btn-reroll-rotation" onclick="window.rerollRotation && window.rerollRotation()">
@@ -530,6 +533,6 @@
     </div>
   </dialog>
 
-  <script src="app.js?v=20261130c"></script>
+  <script src="app.js?v=20261202a"></script>
 </body>
 </html>
