@@ -482,6 +482,7 @@ function switchV2Unit(u) {
   saveState();
   renderHUDAndMeter();
   navigateToScreen(state.activeScreen || 'screen-hub');
+  if (window.refreshArcadeOnUnitChange) window.refreshArcadeOnUnitChange();
 }
 
 window.rerollRotation = rerollRotation;
@@ -860,11 +861,17 @@ function navigateToScreen(screenId) {
     tab.classList.toggle('active', tab.dataset.target === screenId);
   });
 
+  if (screenId !== 'screen-arcade') {
+    if (window.onLeaveSpaceArcade) window.onLeaveSpaceArcade();
+  }
   if (screenId === 'screen-battery') renderBatteryStage();
   if (screenId === 'screen-stage1') renderStage1();
   if (screenId === 'screen-stage2') renderStage2();
   if (screenId === 'screen-stage3') renderStage3();
   if (screenId === 'screen-victory') renderVictoryScreen();
+  if (screenId === 'screen-arcade') {
+    if (window.onEnterSpaceArcade) window.onEnterSpaceArcade();
+  }
   saveState();
 }
 
@@ -1446,6 +1453,7 @@ function initApp() {
       saveState();
       renderHUDAndMeter();
       navigateToScreen(state.activeScreen);
+      if (window.refreshArcadeOnUnitChange) window.refreshArcadeOnUnitChange();
     });
   });
 
@@ -1475,6 +1483,19 @@ function initApp() {
   document.getElementById('btn-enter-stage1').addEventListener('click', () => navigateToScreen('screen-stage1'));
   document.getElementById('btn-enter-stage2').addEventListener('click', () => navigateToScreen('screen-stage2'));
   document.getElementById('btn-enter-stage3').addEventListener('click', () => navigateToScreen('screen-stage3'));
+
+  const btnArcadeFill = document.getElementById('btn-enter-arcade-fill');
+  if (btnArcadeFill) {
+    btnArcadeFill.addEventListener('click', () => window.openArcadeGame && window.openArcadeGame('fill'));
+  }
+  const btnArcadeAsteroids = document.getElementById('btn-enter-arcade-asteroids');
+  if (btnArcadeAsteroids) {
+    btnArcadeAsteroids.addEventListener('click', () => window.openArcadeGame && window.openArcadeGame('asteroids'));
+  }
+  const btnArcadeZorg = document.getElementById('btn-enter-arcade-zorg');
+  if (btnArcadeZorg) {
+    btnArcadeZorg.addEventListener('click', () => window.openArcadeGame && window.openArcadeGame('zorg'));
+  }
 
   document.querySelectorAll('[data-back-hub]').forEach(btn => {
     btn.addEventListener('click', () => navigateToScreen('screen-hub'));

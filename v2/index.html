@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261202a" />
+  <link rel="stylesheet" href="styles.css?v=20261204a" />
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
@@ -170,6 +170,7 @@
       <button type="button" class="stage-tab locked-tab" data-target="screen-stage3" id="tab-stage3">
         <span id="tab-stage3-lock">🔒</span> שלב 4: קרב הבוס זורג (<span id="tab-boss-count">3🛡️</span>)
       </button>
+      <button type="button" class="stage-tab arcade-tab-highlight" data-target="screen-arcade" id="tab-arcade">🕹️ אולם משחקי חלל (3 משחקים!)</button>
       <button type="button" class="stage-tab hidden" data-target="screen-victory" id="tab-victory">
         🏆 מסך הניצחון והתיבות!
       </button>
@@ -256,6 +257,19 @@
             </button>
           </div>
         </article>
+      </div>
+
+      <!-- Space Arcade Quick-Entry Banner -->
+      <div class="hub-arcade-banner" id="hub-arcade-banner">
+        <div class="hub-arcade-text">
+          <h3 class="hub-arcade-title">🕹️ אולם משחקי החלל של קוסמו — 3 מיני-משחקים חדשים!</h3>
+          <p class="hub-arcade-subtitle">השלמת מילים ומשפטים 🧩 · יירוט מטאורים ☄️ · בלש הטעויות של זורג 🕵️ (רצים על המילים של היחידה הפעילה!)</p>
+        </div>
+        <div class="hub-arcade-actions">
+          <button type="button" class="btn btn-gold btn-sm" id="btn-enter-arcade-fill">🧩 השלמת מילים ומשפטים</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-enter-arcade-asteroids">☄️ יירוט מטאורים</button>
+          <button type="button" class="btn btn-green btn-sm" id="btn-enter-arcade-zorg">🕵️ בלש הטעויות של זורג</button>
+        </div>
       </div>
     </section>
 
@@ -514,6 +528,146 @@
         </div>
       </div>
     </section>
+
+    <!-- SCREEN 5: SPACE ARCADE (3 MINI-GAMES) -->
+    <section class="screen" id="screen-arcade" aria-label="אולם משחקי חלל">
+      <div class="screen-header arcade-header">
+        <div class="arcade-header-title-wrap">
+          <h2 class="screen-title">🕹️ אולם משחקי החלל</h2>
+          <span class="arcade-unit-pill" id="arcade-unit-label">Unit 1</span>
+          <span class="arcade-score-pill" id="arcade-score-label">🏆 ניקוד ארקייד: 0</span>
+        </div>
+        <button type="button" class="btn btn-outline" data-back-hub>⬅️ חזרה למפה</button>
+      </div>
+
+      <!-- 3-Game Switcher Bar -->
+      <div class="arcade-mode-tabs" role="tablist" aria-label="בחירת מיני-משחק">
+        <button type="button" class="arcade-mode-btn active" data-arcade-game="fill" id="arcade-tab-fill">🧩 השלמת מילים ומשפטים</button>
+        <button type="button" class="arcade-mode-btn" data-arcade-game="asteroids" id="arcade-tab-asteroids">☄️ יירוט מטאורים</button>
+        <button type="button" class="arcade-mode-btn" data-arcade-game="zorg" id="arcade-tab-zorg">🕵️ בלש הטעויות של זורג</button>
+      </div>
+
+      <!-- PANEL 1: Laser Fill-in-the-Blank -->
+      <div class="arcade-panel active" id="arcade-panel-fill">
+        <div class="arcade-panel-top">
+          <div class="arcade-panel-meta">
+            <span class="arcade-pill-muted" id="fill-progress-label">סבב 1 מתוך 8</span>
+            <span class="arcade-mode-pill" id="fill-mode-badge">אותיות חסרות / השלמת משפט</span>
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" id="btn-fill-new">🎲 סבב חדש</button>
+        </div>
+
+        <div class="flashcard-stage arcade-card-compact">
+          <div class="word-hebrew-sub" id="fill-he-prompt">בחרו את ההשלמה הנכונה באנגלית</div>
+          <div class="fill-blank-display ltr" id="fill-blank-display"></div>
+
+          <div class="audio-actions-row">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-fill-listen">🔊 שמע רמז באנגלית</button>
+          </div>
+
+          <div class="battery-choices-grid" id="fill-choices-grid" role="group" aria-label="4 אפשרויות השלמה"></div>
+
+          <div class="arcade-voice-box hidden" id="fill-voice-box">
+            <div class="arcade-voice-prompt">
+              🎙️ מעולה! עכשיו קראו את המילה/המשפט בקול באנגלית כדי להשלים את הסבב:
+              <strong class="ltr" id="fill-voice-target"></strong>
+            </div>
+            <button type="button" class="mic-btn-big btn-sm-mic" id="btn-fill-mic">🎙️ לחצו וקראו באנגלית!</button>
+            <div class="simulator-btns arcade-sim-row">
+              <button type="button" class="sim-btn exact" data-arcade-sim="fill" data-sim-mode="exact">✅ מדויק (3⭐)</button>
+              <button type="button" class="sim-btn partial" data-arcade-sim="fill" data-sim-mode="partial">🟡 קרוב (2⭐)</button>
+              <button type="button" class="sim-btn wrong" data-arcade-sim="fill" data-sim-mode="wrong">❌ שגוי</button>
+            </div>
+          </div>
+
+          <div class="feedback-card hidden" id="feedback-fill" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: Asteroid Word Defense -->
+      <div class="arcade-panel" id="arcade-panel-asteroids">
+        <div class="arcade-panel-top ast-radar-bar">
+          <span class="arcade-pill-muted" id="ast-wave-label">גל 1/6</span>
+          <div class="ast-target-box" id="ast-target-box">
+            <span id="ast-target-text">לחצו "התחל" ליירט מטאורים!</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-ast-listen">🔊 שמע</button>
+          </div>
+          <label class="ast-audio-toggle">
+            <input type="checkbox" id="ast-audio-only" />
+            🎧 מצב שמיעה בלבד
+          </label>
+          <button type="button" class="btn btn-gold btn-sm" id="btn-ast-start">🚀 התחל / גל חדש</button>
+        </div>
+
+        <div class="asteroid-arena" id="asteroid-arena">
+          <div class="asteroid-layer" id="asteroid-layer"></div>
+          <div class="laser-beam hidden" id="asteroid-laser"></div>
+          <div class="asteroid-cannon" id="asteroid-cannon" aria-hidden="true">🚀</div>
+          <div class="asteroid-shield-line">🛡️ מגן החללית של קוסמו</div>
+        </div>
+
+        <div class="arcade-voice-box hidden" id="ast-voice-box">
+          <div class="arcade-voice-prompt">
+            🌟 מטאור זהב בוס! אמרו את המילה בקול כדי לפוצץ אותו בקרן לייזר:
+            <strong class="ltr" id="ast-voice-word"></strong>
+          </div>
+          <button type="button" class="mic-btn-big btn-sm-mic" id="btn-ast-mic">🎙️ שגרו לייזר קולי!</button>
+          <div class="simulator-btns arcade-sim-row">
+            <button type="button" class="sim-btn exact" data-arcade-sim="asteroids" data-sim-mode="exact">✅ מדויק (3⭐)</button>
+            <button type="button" class="sim-btn partial" data-arcade-sim="asteroids" data-sim-mode="partial">🟡 קרוב (2⭐)</button>
+            <button type="button" class="sim-btn wrong" data-arcade-sim="asteroids" data-sim-mode="wrong">❌ שגוי</button>
+          </div>
+        </div>
+
+        <div class="feedback-card hidden" id="feedback-ast" aria-live="polite"></div>
+      </div>
+
+      <!-- PANEL 3: Zorg's Silly Translator -->
+      <div class="arcade-panel" id="arcade-panel-zorg">
+        <div class="arcade-panel-top">
+          <div class="arcade-panel-meta">
+            <span class="arcade-pill-muted" id="zorg-case-label">תיק בלשות 1 מתוך 6</span>
+            <span class="arcade-mode-pill" id="zorg-step-badge">שלב 1: תפסו את המילה המצחיקה!</span>
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" id="btn-zorg-new">🎲 תיקים חדשים</button>
+        </div>
+
+        <div class="zorg-detective-card">
+          <div class="zorg-detective-header">
+            <span class="zorg-mini-avatar" aria-hidden="true">👾</span>
+            <div class="zorg-goal-wrap">
+              <div class="zorg-goal-caption">זורג רצה להגיד בעברית:</div>
+              <div class="word-hebrew-sub" id="zorg-he-goal"></div>
+            </div>
+          </div>
+
+          <div class="zorg-sentence-tiles ltr" id="zorg-sentence-tiles" aria-label="משפט לבדיקה"></div>
+
+          <div class="zorg-replace-box hidden" id="zorg-replace-box">
+            <div class="zorg-replace-prompt" id="zorg-replace-prompt"></div>
+            <div class="battery-choices-grid" id="zorg-replace-grid" role="group" aria-label="4 אפשרויות לתיקון המילה"></div>
+          </div>
+
+          <div class="arcade-voice-box hidden" id="zorg-voice-box">
+            <div class="arcade-voice-prompt">
+              🎙️ שלב 3: למדו את זורג את המשפט המתוקן בקול באנגלית!
+              <strong class="ltr" id="zorg-voice-target"></strong>
+            </div>
+            <div class="audio-actions-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-zorg-listen">🔊 הקשיבו למשפט המתוקן</button>
+              <button type="button" class="mic-btn-big btn-sm-mic" id="btn-zorg-mic">🎙️ למדו את זורג!</button>
+            </div>
+            <div class="simulator-btns arcade-sim-row">
+              <button type="button" class="sim-btn exact" data-arcade-sim="zorg" data-sim-mode="exact">✅ מדויק (3⭐)</button>
+              <button type="button" class="sim-btn partial" data-arcade-sim="zorg" data-sim-mode="partial">🟡 קרוב (2⭐)</button>
+              <button type="button" class="sim-btn wrong" data-arcade-sim="zorg" data-sim-mode="wrong">❌ שגוי</button>
+            </div>
+          </div>
+
+          <div class="feedback-card hidden" id="feedback-zorg" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Cosmo Space Shop Dialog (<dialog> with light-dismiss) -->
@@ -533,6 +687,7 @@
     </div>
   </dialog>
 
-  <script src="app.js?v=20261202a"></script>
+  <script src="app.js?v=20261204a"></script>
+  <script src="arcade.js?v=20261204a"></script>
 </body>
 </html>
