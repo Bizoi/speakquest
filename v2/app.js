@@ -81,7 +81,46 @@ const CURRICULUM = {
         ],
         correctEn: 'I am from Israel',
         partialSim: 'from Israel',
-        hitQuote: '👾 זורג: "אאאאההה! כל 3 המגנים שלי נשברו! החללית שלכם משוחררת להמריא לחלל! 🚀"'
+        hitQuote: '👾 זורג: "וואו! 💥 המגן השלישי שלי נשבר! הגעתם כבר לחצי הדרך!"'
+      },
+      {
+        id: 'u1_b4',
+        qHe: 'זורג שואל: "מה שואלים חבר חדש באנגלית כשרוצים לדעת את שמו?"',
+        qEn: 'How do you ask a new friend for their name?',
+        options: [
+          { en: 'What is your name', he: 'איך קוראים לך?' },
+          { en: 'What is your frog', he: 'מה הצפרדע שלך?' },
+          { en: 'What is your star', he: 'מה הכוכב שלך?' }
+        ],
+        correctEn: 'What is your name',
+        partialSim: 'what your name',
+        hitQuote: '👾 זורג: "זאפ! 💥 המגן הרביעי התפוצץ! איזה שאלה נהדרת להכיר חברים!"'
+      },
+      {
+        id: 'u1_b5',
+        qHe: 'זורג שואל: "איך מזמינים חבר לשחק יחד באנגלית?"',
+        qEn: 'How do you invite a friend to play?',
+        options: [
+          { en: 'Do you want to play', he: 'אתה רוצה לשחק?' },
+          { en: 'Do you want to blue', he: 'אתה רוצה לכחול?' },
+          { en: 'Do you want to ten', he: 'אתה רוצה לעשר?' }
+        ],
+        correctEn: 'Do you want to play',
+        partialSim: 'want to play',
+        hitQuote: '👾 זורג: "בזזזט! 💥 המגן החמישי נשבר! נשאר לי רק מגן אחרון!"'
+      },
+      {
+        id: 'u1_b6',
+        qHe: 'זורג שואל: "מה אתם רואים בחלון של תחנת החלל?"',
+        qEn: 'What animal do you see?',
+        options: [
+          { en: 'I see a big dog', he: 'אני רואה כלב גדול' },
+          { en: 'I see a big pink', he: 'אני רואה ורוד גדול' },
+          { en: 'I see a big nine', he: 'אני רואה תשע גדול' }
+        ],
+        correctEn: 'I see a big dog',
+        partialSim: 'see big dog',
+        hitQuote: '👾 זורג: "אאאאההה! כל 6 המגנים שלי נשברו! החללית שלכם משוחררת להמריא לחלל! 🚀"'
       }
     ]
   },
@@ -167,7 +206,46 @@ const CURRICULUM = {
         ],
         correctEn: 'Can you help me',
         partialSim: 'help me',
-        hitQuote: '👾 זורג: "בום טראח! 💥 כל 3 המגנים שלי נשברו! החללית שלכם מוכנה לשיגור! 🚀"'
+        hitQuote: '👾 זורג: "קראק! 💥 המגן השלישי שלי נשבר! הגעתם כבר לחצי הדרך!"'
+      },
+      {
+        id: 'u2_b4',
+        qHe: 'זורג שואל: "איך מבקשים מים כשצמאים במסעדה?"',
+        qEn: 'How do you ask for water?',
+        options: [
+          { en: 'Can I have water', he: 'אפשר לקבל מים?' },
+          { en: 'Can I have a bag', he: 'אפשר לקבל תיק?' },
+          { en: 'Can I have eyes', he: 'אפשר לקבל עיניים?' }
+        ],
+        correctEn: 'Can I have water',
+        partialSim: 'I have water',
+        hitQuote: '👾 זורג: "ספלאש! 💥 המגן הרביעי התנפץ! איזה בקשה מנומסת!"'
+      },
+      {
+        id: 'u2_b5',
+        qHe: 'זורג שואל: "מה שואלים כשמחפשים את השירותים?"',
+        qEn: 'What do you ask to find the bathroom?',
+        options: [
+          { en: 'Where is the bathroom', he: 'איפה השירותים?' },
+          { en: 'Where is the chocolate', he: 'איפה השוקולד?' },
+          { en: 'Where is the pasta', he: 'איפה הפסטה?' }
+        ],
+        correctEn: 'Where is the bathroom',
+        partialSim: 'where is bathroom',
+        hitQuote: '👾 זורג: "בזזזט! 💥 המגן החמישי נשבר! נשאר לי רק מגן אחד אחרון!"'
+      },
+      {
+        id: 'u2_b6',
+        qHe: 'זורג שואל: "מה אומרים באנגלית כשרוצים לספר כמה אוהבים את המשפחה?"',
+        qEn: 'What do you say about your family?',
+        options: [
+          { en: 'I love my family', he: 'אני אוהב את המשפחה שלי' },
+          { en: 'I love my box', he: 'אני אוהב את הקופסה שלי' },
+          { en: 'I love my nose', he: 'אני אוהב את האף שלי' }
+        ],
+        correctEn: 'I love my family',
+        partialSim: 'love my family',
+        hitQuote: '👾 זורג: "בום טראח! 💥 כל 6 המגנים שלי נשברו! החללית שלכם מוכנה לשיגור! 🚀"'
       }
     ]
   },
@@ -255,7 +333,46 @@ const CURRICULUM = {
         ],
         correctEn: 'Can we go to the pool',
         partialSim: 'go to pool',
-        hitQuote: '👾 זורג: "בום טראח! 💥 כל 3 המגנים שלי נשברו! החללית שלכם ממריאה לטיול בגלקסיה! 🚀"'
+        hitQuote: '👾 זורג: "קראק! 💥 המגן השלישי שלי נשבר! הגעתם כבר לחצי הדרך!"'
+      },
+      {
+        id: 'u3_b4',
+        qHe: 'זורג שואל: "מה את/ה אוהב/ת לעשות עם צבעים ועיפרון?"',
+        qEn: 'What do you like to do with pencils?',
+        options: [
+          { en: 'I like to draw', he: 'אני אוהב לצייר' },
+          { en: 'I like to bus', he: 'אני אוהב לאוטובוס' },
+          { en: 'I like to rain', he: 'אני אוהב לגשם' }
+        ],
+        correctEn: 'I like to draw',
+        partialSim: 'I like draw',
+        hitQuote: '👾 זורג: "זאפ! 💥 המגן הרביעי התפוצץ! איזה כישרון ציור!"'
+      },
+      {
+        id: 'u3_b5',
+        qHe: 'זורג שואל: "לאן הולכים בבוקר כדי ללמוד עם המורה?"',
+        qEn: 'Where do you go in the morning?',
+        options: [
+          { en: 'I go to school', he: 'אני הולך לבית הספר' },
+          { en: 'I go to shoes', he: 'אני הולך לנעליים' },
+          { en: 'I go to cold', he: 'אני הולך לקר' }
+        ],
+        correctEn: 'I go to school',
+        partialSim: 'I go school',
+        hitQuote: '👾 זורג: "בזזזט! 💥 המגן החמישי נשבר! נשאר לי רק מגן אחרון!"'
+      },
+      {
+        id: 'u3_b6',
+        qHe: 'זורג שואל: "מה שואלים כשלא מוצאים את הכובע לפני טיול?"',
+        qEn: 'What do you ask when you cannot find your hat?',
+        options: [
+          { en: 'Where is my hat', he: 'איפה הכובע שלי?' },
+          { en: 'Where is my jump', he: 'איפה הקפיצה שלי?' },
+          { en: 'Where is my happy', he: 'איפה השמח שלי?' }
+        ],
+        correctEn: 'Where is my hat',
+        partialSim: 'where my hat',
+        hitQuote: '👾 זורג: "בום טראח! 💥 כל 6 המגנים שלי נשברו! החללית שלכם ממריאה לטיול בגלקסיה! 🚀"'
       }
     ]
   },
@@ -275,7 +392,9 @@ const CURRICULUM = {
       { id: 'g4_s1', en: 'I eat healthy vegetables', he: 'אני אוכל ירקות בריאים', words: ['I', 'eat', 'healthy', 'vegetables'], partialSim: 'I eat vegetables' },
       { id: 'g4_s2', en: 'We brush our teeth', he: 'אנחנו מצחצחים את השיניים שלנו', words: ['We', 'brush', 'our', 'teeth'], partialSim: 'We brush teeth' },
       { id: 'g4_s3', en: 'The apple is on the table', he: 'התפוח נמצא על השולחן', words: ['The', 'apple', 'is', 'on', 'the', 'table'], partialSim: 'apple on table' },
-      { id: 'g4_s4', en: 'I play ball with my friends', he: 'אני משחק בכדור עם החברים שלי', words: ['I', 'play', 'ball', 'with', 'my', 'friends'], partialSim: 'I play ball friends' }
+      { id: 'g4_s4', en: 'I play ball with my friends', he: 'אני משחק בכדור עם החברים שלי', words: ['I', 'play', 'ball', 'with', 'my', 'friends'], partialSim: 'I play ball friends' },
+      { id: 'g4_s5', en: 'I drink clean water', he: 'אני שותה מים נקיים', words: ['I', 'drink', 'clean', 'water'], partialSim: 'I drink water' },
+      { id: 'g4_s6', en: 'I am happy with my friends', he: 'אני שמח עם החברים שלי', words: ['I', 'am', 'happy', 'with', 'my', 'friends'], partialSim: 'happy with friends' }
     ],
     bossQuestions: [
       {
@@ -302,7 +421,7 @@ const CURRICULUM = {
         ],
         correctEn: 'They drink clean water',
         partialSim: 'drink clean water',
-        hitQuote: '👾 זורג: "בזזזט! 💥 המגן השני התפוצץ! נשאר לי רק מגן אחד!"'
+        hitQuote: '👾 זורג: "בזזזט! 💥 המגן השני התפוצץ! אתם ממש חזקים באנגלית!"'
       },
       {
         id: 'g4_b3',
@@ -315,7 +434,46 @@ const CURRICULUM = {
         ],
         correctEn: 'I play with my friends',
         partialSim: 'play with my friends',
-        hitQuote: '👾 זורג: "בום טראח! 💥 כל 3 המגנים שלי נשברו! אתם קפטנים אמיתיים של אנגלית! 🚀"'
+        hitQuote: '👾 זורג: "וואו! 💥 המגן השלישי שלי נשבר! הגעתם כבר לחצי הדרך!"'
+      },
+      {
+        id: 'g4_b4',
+        qHe: 'זורג שואל: "מה אסטרונאוטים אוכלים כדי להישאר בריאים וחזקים?"',
+        qEn: 'What healthy food do you eat?',
+        options: [
+          { en: 'I eat healthy vegetables', he: 'אני אוכל ירקות בריאים' },
+          { en: 'I eat a wooden table', he: 'אני אוכל שולחן מעץ' },
+          { en: 'I eat a space ball', he: 'אני אוכל כדור חלל' }
+        ],
+        correctEn: 'I eat healthy vegetables',
+        partialSim: 'I eat vegetables',
+        hitQuote: '👾 זורג: "זאפ! 💥 המגן הרביעי התנפץ! ירקות בריאים נותנים כוח על!"'
+      },
+      {
+        id: 'g4_b5',
+        qHe: 'זורג שואל: "איפה מונח התפוח האדום בחללית?"',
+        qEn: 'Where is the apple?',
+        options: [
+          { en: 'The apple is on the table', he: 'התפוח נמצא על השולחן' },
+          { en: 'The apple is inside a ball', he: 'התפוח נמצא בתוך כדור' },
+          { en: 'The apple is on my teeth', he: 'התפוח נמצא על השיניים שלי' }
+        ],
+        correctEn: 'The apple is on the table',
+        partialSim: 'apple on table',
+        hitQuote: '👾 זורג: "בזזזט! 💥 המגן החמישי נשבר! נשאר לי רק מגן אחד אחרון!"'
+      },
+      {
+        id: 'g4_b6',
+        qHe: 'זורג שואל: "איך את/ה מרגיש/ה כשאת/ה מבלה עם החברים?"',
+        qEn: 'How do you feel with your friends?',
+        options: [
+          { en: 'I am happy with my friends', he: 'אני שמח עם החברים שלי' },
+          { en: 'I am a table with water', he: 'אני שולחן עם מים' },
+          { en: 'I am a ball with teeth', he: 'אני כדור עם שיניים' }
+        ],
+        correctEn: 'I am happy with my friends',
+        partialSim: 'happy with friends',
+        hitQuote: '👾 זורג: "בום טראח! 💥 כל 6 המגנים שלי נשברו! אתם קפטנים אמיתיים של אנגלית! 🚀"'
       }
     ]
   }
@@ -449,7 +607,7 @@ function shuffleList(arr) {
 function rerollRotation() {
   const raw = CURRICULUM[getActiveKey()];
   state.rotatedWords = shuffleList(raw.words).slice(0, Math.min(8, raw.words.length));
-  state.rotatedSentences = shuffleList(raw.sentences).slice(0, Math.min(4, raw.sentences.length));
+  state.rotatedSentences = shuffleList(raw.sentences).slice(0, Math.min(6, raw.sentences.length));
   const quizTargets = shuffleList(raw.words).slice(0, Math.min(6, raw.words.length));
   state.batteryQuizDeck = quizTargets.map(target => {
     const distractors = shuffleList(raw.words.filter(w => w.id !== target.id)).slice(0, 3);
@@ -506,28 +664,28 @@ function getBossBrokenCount() {
 }
 
 function isStage2Unlocked() {
-  return state.unlockAll || getCrystalsCount() >= 4;
+  return state.unlockAll || getCrystalsCount() >= 6;
 }
 
 function isStage3Unlocked() {
-  return state.unlockAll || (getCrystalsCount() >= 4 && getEnginesCount() >= 2);
+  return state.unlockAll || (getCrystalsCount() >= 6 && getEnginesCount() >= 6);
 }
 
 function isVictoryUnlocked() {
-  return state.unlockAll || getBossBrokenCount() >= 3;
+  return state.unlockAll || getBossBrokenCount() >= 6;
 }
 
 function computeUnitRepairPercent(key) {
   const prog = state.progress[key] || createDefaultGradeProgress();
   const bat = Math.min(6, prog.batteryCellsCharged || 0);
-  const c = Math.min(4, Object.keys(prog.chargedWords || {}).length);
-  const e = Math.min(2, Object.keys(prog.fixedSentences || {}).length);
-  const b = Math.min(3, prog.bossShieldsBroken || 0);
-  if (bat === 6 && c === 4 && e === 2 && b === 3) return 100;
+  const c = Math.min(6, Object.keys(prog.chargedWords || {}).length);
+  const e = Math.min(6, Object.keys(prog.fixedSentences || {}).length);
+  const b = Math.min(6, prog.bossShieldsBroken || 0);
+  if (bat === 6 && c === 6 && e === 6 && b === 6) return 100;
   const batPct = Math.round((bat / 6) * 25);
-  const crystalPct = Math.round((c / 4) * 25);
-  const enginePct = Math.round((e / 2) * 25);
-  const bossPct = Math.round((b / 3) * 25);
+  const crystalPct = Math.round((c / 6) * 25);
+  const enginePct = Math.round((e / 6) * 25);
+  const bossPct = Math.round((b / 6) * 25);
   return Math.min(99, batPct + crystalPct + enginePct + bossPct);
 }
 
@@ -722,10 +880,10 @@ function renderHUDAndMeter() {
 
   // Spaceship Repair & Launch Meter (0% - 100%)
   const battery = Math.min(6, getBatteryCount());
-  const crystals = Math.min(4, getCrystalsCount());
-  const engines = Math.min(2, getEnginesCount());
-  const brokenShields = Math.min(3, getBossBrokenCount());
-  const remainingShields = Math.max(0, 3 - brokenShields);
+  const crystals = Math.min(6, getCrystalsCount());
+  const engines = Math.min(6, getEnginesCount());
+  const brokenShields = Math.min(6, getBossBrokenCount());
+  const remainingShields = Math.max(0, 6 - brokenShields);
   const pct = computeRepairPercent();
 
   document.getElementById('spaceship-meter-pct').textContent = `${pct}%`;
@@ -734,9 +892,9 @@ function renderHUDAndMeter() {
 
   const cpBattery = document.getElementById('cp-battery');
   if (cpBattery) cpBattery.textContent = `🔋 סוללת מילים: ${battery}/6`;
-  document.getElementById('cp-crystals').textContent = `💎 גבישי קול: ${crystals}/4`;
-  document.getElementById('cp-engines').textContent = `🔧 מנועי משפט: ${engines}/2`;
-  document.getElementById('cp-shields').textContent = `🛡️ מגני זורג שנשברו: ${brokenShields}/3`;
+  document.getElementById('cp-crystals').textContent = `💎 גבישי קול: ${crystals}/6`;
+  document.getElementById('cp-engines').textContent = `🔧 מנועי משפט: ${engines}/6`;
+  document.getElementById('cp-shields').textContent = `🛡️ מגני זורג שנשברו: ${brokenShields}/6`;
 
   const shipVisual = document.getElementById('spaceship-visual');
   const stateText = document.getElementById('spaceship-state-text');
@@ -748,17 +906,17 @@ function renderHUDAndMeter() {
     shipVisual.textContent = '🌟🚀';
     stateText.textContent = '🌟🚀 ניצחון! החללית שוגרה לחלל!';
     rankBadge.textContent = 'דרגה: קפטן אנגלית 🥇';
-  } else if (crystals >= 4 && engines >= 2) {
+  } else if (crystals >= 6 && engines >= 6) {
     shipVisual.textContent = '🚀🔥';
     stateText.textContent = `🚀🔥 החללית מוכנה! הביסו את זורג שומר השער (${remainingShields} מגנים ${'🛡️'.repeat(remainingShields)})`;
     rankBadge.textContent = 'דרגה: טייס משנה 🥈';
-  } else if (crystals >= 4) {
+  } else if (crystals >= 6) {
     shipVisual.textContent = '🔋⚡';
-    stateText.textContent = `🔋⚡ הסוללה נטענה! עכשיו מתקנים את המנוע (${engines}/2 משפטים)`;
+    stateText.textContent = `🔋⚡ הסוללה נטענה! עכשיו מתקנים את המנוע (${engines}/6 משפטים)`;
     rankBadge.textContent = 'דרגה: טייס משנה 🥈';
   } else {
     shipVisual.textContent = '🛸💨';
-    stateText.textContent = `🛸💨 חללית כבויה — צריכה 4 גבישי מילים (${crystals}/4)`;
+    stateText.textContent = `🛸💨 חללית כבויה — צריכה 6 גבישי מילים (${crystals}/6)`;
     rankBadge.textContent = 'דרגה: טירון חלל 🥉';
   }
 
@@ -782,8 +940,8 @@ function renderHUDAndMeter() {
 
   const tabBattery = document.getElementById('tab-battery-count');
   if (tabBattery) tabBattery.textContent = `${battery}/6`;
-  document.getElementById('tab-crystals-count').textContent = `${crystals}/4`;
-  document.getElementById('tab-engines-count').textContent = `${engines}/2`;
+  document.getElementById('tab-crystals-count').textContent = `${crystals}/6`;
+  document.getElementById('tab-engines-count').textContent = `${engines}/6`;
   document.getElementById('tab-boss-count').textContent = `${remainingShields}🛡️`;
 
   const tab2 = document.getElementById('tab-stage2');
@@ -805,51 +963,51 @@ function renderHUDAndMeter() {
   if (hubCardBat) hubCardBat.classList.toggle('completed', battery >= 6);
   const hubPillBat = document.getElementById('hub-pill-battery');
   if (hubPillBat) {
-    hubPillBat.textContent = battery >= 6 ? 'הסוללה מלאה! ✅' : 'שלב 0 — פתוח! 🟢';
+    hubPillBat.textContent = battery >= 6 ? 'הסוללה מלאה! ✅' : 'שלב 1 — פתוח! 🟢';
   }
 
   const totalWords = getGradeData().words.length;
   document.getElementById('hub-progress-stage1').textContent =
-    `💎 התקדמות: ${crystals} / 4 גבישים טעונים (מתוך ${totalWords} מילים)`;
-  document.getElementById('hub-card-stage1').classList.toggle('completed', crystals >= 4);
+    `💎 התקדמות: ${crystals} / 6 גבישים טעונים (מתוך ${totalWords} מילים)`;
+  document.getElementById('hub-card-stage1').classList.toggle('completed', crystals >= 6);
   document.getElementById('hub-pill-stage1').textContent =
-    crystals >= 4 ? 'שלב 1 — הושלם! ✅' : 'שלב 1 — פתוח! 🟢';
+    crystals >= 6 ? 'שלב 2 — הושלם! ✅' : 'שלב 2 — פתוח! 🟢';
 
   const card2 = document.getElementById('hub-card-stage2');
   const btn2 = document.getElementById('btn-enter-stage2');
   card2.classList.toggle('locked', !s2Open);
-  card2.classList.toggle('unlocked', s2Open && engines < 2);
-  card2.classList.toggle('completed', engines >= 2);
+  card2.classList.toggle('unlocked', s2Open && engines < 6);
+  card2.classList.toggle('completed', engines >= 6);
   document.getElementById('hub-pill-stage2').textContent =
-    engines >= 2 ? 'שלב 2 — הושלם! ✅' : (s2Open ? 'שלב 2 — פתוח! 🟢' : 'שלב 2 — נעול 🔒');
+    engines >= 6 ? 'שלב 3 — הושלם! ✅' : (s2Open ? 'שלב 3 — פתוח! 🟢' : 'שלב 3 — נעול 🔒');
   document.getElementById('hub-progress-stage2').textContent = s2Open
-    ? `🔧 התקדמות: ${engines} / 2 מנועי משפט תוקנו`
-    : `🔒 דרישה לפתיחה: טענו 4 גבישי קול בשלב 1 (${crystals}/4)`;
+    ? `🔧 התקדמות: ${engines} / 6 מנועי משפט תוקנו`
+    : `🔒 דרישה לפתיחה: טענו 6 גבישי קול בשלב 2 (${crystals}/6)`;
   btn2.disabled = !s2Open;
-  btn2.textContent = s2Open ? '🚀 כניסה לשלב 2' : '🔒 השלימו את שלב 1 קודם';
+  btn2.textContent = s2Open ? '🚀 כניסה לשלב 3' : '🔒 השלימו את שלב 2 קודם';
 
   const card3 = document.getElementById('hub-card-stage3');
   const btn3 = document.getElementById('btn-enter-stage3');
   card3.classList.toggle('locked', !s3Open);
-  card3.classList.toggle('unlocked', s3Open && brokenShields < 3);
-  card3.classList.toggle('completed', brokenShields >= 3);
+  card3.classList.toggle('unlocked', s3Open && brokenShields < 6);
+  card3.classList.toggle('completed', brokenShields >= 6);
   document.getElementById('hub-pill-stage3').textContent =
-    brokenShields >= 3 ? 'שלב 3 — הבוס הובס! 🏆' : (s3Open ? 'שלב 3 — פתוח! 🟢' : 'שלב 3 — נעול 🔒');
+    brokenShields >= 6 ? 'שלב 4 — הבוס הובס! 🏆' : (s3Open ? 'שלב 4 — פתוח! 🟢' : 'שלב 4 — נעול 🔒');
   document.getElementById('hub-progress-stage3').textContent = s3Open
-    ? `🛡️ מגני זורג שנשברו: ${brokenShields} / 3`
-    : '🔒 דרישה לפתיחה: תקנו 2 מנועי משפט בשלב 2';
+    ? `🛡️ מגני זורג שנשברו: ${brokenShields} / 6`
+    : '🔒 דרישה לפתיחה: תקנו 6 מנועי משפט בשלב 3';
   btn3.disabled = !s3Open;
-  btn3.textContent = s3Open ? '⚔️ כניסה לקרב הבוס זורג!' : '🔒 השלימו את שלב 2 קודם';
+  btn3.textContent = s3Open ? '⚔️ כניסה לקרב הבוס זורג!' : '🔒 השלימו את שלב 3 קודם';
 }
 
 /* Switch Active Screen */
 function navigateToScreen(screenId) {
   if (screenId === 'screen-stage2' && !isStage2Unlocked()) {
-    setCosmoSpeech('🔒 כדי להיכנס למוסך קודי המנוע, טענו קודם 4 גבישי קול בשלב 1 (או הפעילו "מצב מורה/בדיקה" למעלה)!');
+    setCosmoSpeech('🔒 כדי להיכנס למוסך קודי המנוע, טענו קודם 6 גבישי קול בשלב 2 (או הפעילו "מצב מורה/בדיקה" למעלה)!');
     return;
   }
   if (screenId === 'screen-stage3' && !isStage3Unlocked()) {
-    setCosmoSpeech('🔒 כדי להילחם בבוס זורג, תקנו קודם 2 מנועי משפט בשלב 2 (או הפעילו "מצב מורה/בדיקה" למעלה)!');
+    setCosmoSpeech('🔒 כדי להילחם בבוס זורג, תקנו קודם 6 מנועי משפט בשלב 3 (או הפעילו "מצב מורה/בדיקה" למעלה)!');
     return;
   }
 
@@ -1070,25 +1228,25 @@ function processSpeechAttempt(targetText, spokenText, stageNumber) {
     if (stageNumber === 1) {
       const currentWord = getGradeData().words[state.s1WordIndex];
       prog.chargedWords[currentWord.id] = Math.max(prog.chargedWords[currentWord.id] || 0, result.stars);
-      setCosmoSpeech(`💎 נהדר! הגביש של "${currentWord.en}" נטען באנרגיית קול! (${Math.min(4, getCrystalsCount())}/4 גבישים)`);
+      setCosmoSpeech(`💎 נהדר! הגביש של "${currentWord.en}" נטען באנרגיית קול! (${Math.min(6, getCrystalsCount())}/6 גבישים)`);
 
-      if (getCrystalsCount() >= 4 && !prog.notifiedStage2) {
+      if (getCrystalsCount() >= 6 && !prog.notifiedStage2) {
         prog.notifiedStage2 = true;
-        showFanfare('🎉 טענתם 4 גבישי קול! סוללת החללית מלאה ושלב 3 (מוסך קודי המנוע) נפתח!', 'screen-stage2');
+        showFanfare('🎉 טענתם 6 גבישי קול! סוללת החללית מלאה ושלב 3 (מוסך קודי המנוע) נפתח!', 'screen-stage2');
       }
     } else if (stageNumber === 2) {
       const currentSent = getGradeData().sentences[state.s2SentenceIndex];
       prog.fixedSentences[currentSent.id] = Math.max(prog.fixedSentences[currentSent.id] || 0, result.stars);
-      setCosmoSpeech(`🔧 מעולה! מנוע המשפט "${currentSent.en}" תוקן בהצלחה! (${Math.min(2, getEnginesCount())}/2 מנועים)`);
+      setCosmoSpeech(`🔧 מעולה! מנוע המשפט "${currentSent.en}" תוקן בהצלחה! (${Math.min(6, getEnginesCount())}/6 מנועים)`);
 
-      if (getEnginesCount() >= 2 && !prog.notifiedStage3) {
+      if (getEnginesCount() >= 6 && !prog.notifiedStage3) {
         prog.notifiedStage3 = true;
-        showFanfare('🎉 תיקנתם 2 מנועי משפט! שלב 4: קרב הבוס מול זורג שומר השער נפתח!', 'screen-stage3');
+        showFanfare('🎉 תיקנתם 6 מנועי משפט! שלב 4: קרב הבוס מול זורג שומר השער נפתח!', 'screen-stage3');
       }
     } else if (stageNumber === 3) {
       const questions = getGradeData().bossQuestions;
       const currentQ = questions[prog.bossRoundIndex] || questions[0];
-      if (prog.bossShieldsBroken < 3) {
+      if (prog.bossShieldsBroken < 6) {
         prog.bossShieldsBroken += 1;
       }
       const zorgAvatar = document.getElementById('zorg-avatar');
@@ -1096,11 +1254,11 @@ function processSpeechAttempt(targetText, spokenText, stageNumber) {
       void zorgAvatar.offsetWidth;
       zorgAvatar.classList.add('hit');
       document.getElementById('zorg-speech').textContent = currentQ.hitQuote;
-      setCosmoSpeech(`⚡ פגיעה ישירה! קרן הלייזר הקולית שלכם שברה מגן של זורג! (${prog.bossShieldsBroken}/3)`);
+      setCosmoSpeech(`⚡ פגיעה ישירה! קרן הלייזר הקולית שלכם שברה מגן של זורג! (${prog.bossShieldsBroken}/6)`);
 
-      if (prog.bossShieldsBroken >= 3) {
+      if (prog.bossShieldsBroken >= 6) {
         fireConfetti();
-        showFanfare('🏆 ניצחון אדיר! כל 3 המגנים של זורג נשברו! בואו לפתוח תיבת אוצר במסך הניצחון!', 'screen-victory');
+        showFanfare('🏆 ניצחון אדיר! כל 6 המגנים של זורג נשברו! בואו לפתוח תיבת אוצר במסך הניצחון!', 'screen-victory');
       } else if (prog.bossRoundIndex < questions.length - 1) {
         prog.bossRoundIndex += 1;
       }
@@ -1118,7 +1276,7 @@ function processSpeechAttempt(targetText, spokenText, stageNumber) {
   renderFeedbackCard(`feedback-s${stageNumber}`, result, bonusHtml);
   if (stageNumber === 1) renderStage1WordGrid();
   if (stageNumber === 2) renderStage2SentenceGrid();
-  if (stageNumber === 3) renderStage3BossStatus();
+  if (stageNumber === 3) renderStage3();
 }
 
 /* STAGE 1 RENDERING */
@@ -1244,8 +1402,8 @@ function renderStage2() {
 /* STAGE 3 RENDERING (BOSS BATTLE WITH ZORG) */
 function renderStage3BossStatus() {
   const prog = getGradeProg();
-  const broken = Math.min(3, prog.bossShieldsBroken || 0);
-  const intact = Math.max(0, 3 - broken);
+  const broken = Math.min(6, prog.bossShieldsBroken || 0);
+  const intact = Math.max(0, 6 - broken);
   const shieldsVisual = [
     ...Array(intact).fill('🛡️'),
     ...Array(broken).fill('💥')
@@ -1261,7 +1419,7 @@ function renderStage3() {
 
   renderStage3BossStatus();
   document.getElementById('zorg-round-label').textContent =
-    `שאלה ${prog.bossRoundIndex + 1} מתוך ${questions.length} | מגנים שנותרו לזורג: ${Math.max(0, 3 - prog.bossShieldsBroken)}`;
+    `שאלה ${prog.bossRoundIndex + 1} מתוך ${questions.length} | מגנים שנותרו לזורג: ${Math.max(0, 6 - prog.bossShieldsBroken)}`;
   document.getElementById('s3-question-he').textContent = q.qHe;
   document.getElementById('s3-question-en').textContent = q.qEn;
 
@@ -1682,7 +1840,7 @@ function initApp() {
     renderHUDAndMeter();
     renderBatteryStage();
     navigateToScreen('screen-hub');
-    setCosmoSpeech('🔄 המשימה אופסה! בואו נטען מחדש את הסוללה וגבישי הקול כדי לתקן את החללית של קוסמו!');
+    setCosmoSpeech('🔄 המשימה אופסה! בואו נטען מחדש 6 תאי סוללה ו-6 גבישי קול כדי לתקן את החללית של קוסמו!');
   }
 
   document.getElementById('btn-reset-progress').addEventListener('click', resetCurrentGradeMission);

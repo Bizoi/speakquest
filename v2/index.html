@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261204a" />
+  <link rel="stylesheet" href="styles.css?v=20261204b" />
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
@@ -77,7 +77,7 @@
         </article>
         <article class="comic-panel">
           <span class="comic-panel-num">פאנל 3</span>
-          <p class="comic-panel-text">🏆 המטרה שלכם: 1) טענו 6 תאי סוללה ⚡ -> 2) טענו 4 גבישי קול 💎 -> 3) תקנו 2 מנועי משפט 🔧 -> 4) שברו 3 מגנים של זורג 👾 ושגרו את החללית!</p>
+          <p class="comic-panel-text">🏆 המטרה שלכם: 1) טענו 6 תאי סוללה ⚡ -> 2) טענו 6 גבישי קול 💎 -> 3) תקנו 6 מנועי משפט 🔧 -> 4) שברו 6 מגנים של זורג 👾 ושגרו את החללית!</p>
         </article>
       </div>
     </section>
@@ -110,7 +110,7 @@
               מד תיקון ושיגור החללית — <span id="spaceship-meter-pct">0%</span>
             </div>
             <div class="meter-state-desc" id="spaceship-state-text">
-              🛸💨 חללית כבויה — טענו 6 תאי סוללה ו-4 גבישי קול!
+              🛸💨 חללית כבויה — טענו 6 תאי סוללה ו-6 גבישי קול!
             </div>
           </div>
         </div>
@@ -128,9 +128,9 @@
 
       <div class="meter-checkpoints">
         <span id="cp-battery">⚡ תאי סוללה: 0/6</span>
-        <span id="cp-crystals">💎 גבישי קול: 0/4</span>
-        <span id="cp-engines">🔧 מנועי משפט: 0/2</span>
-        <span id="cp-shields">🛡️ מגני זורג: 0/3</span>
+        <span id="cp-crystals">💎 גבישי קול: 0/6</span>
+        <span id="cp-engines">🔧 מנועי משפט: 0/6</span>
+        <span id="cp-shields">🛡️ מגני זורג: 0/6</span>
       </div>
     </section>
 
@@ -143,7 +143,7 @@
       <div class="cosmo-bubble">
         <div class="cosmo-name">קוסמו הכלב האסטרונאוט (<span id="active-grade-label">כיתות ב׳–ג׳ — Unit 1</span>)</div>
         <p class="cosmo-speech" id="cosmo-speech-text">
-          שלום חברים! החללית שלי כבויה 🛸💨. בואו נטען את 6 תאי הסוללה ו-4 גבישי הקול באנגלית!
+          שלום חברים! החללית שלי כבויה 🛸💨. בואו נטען את 6 תאי הסוללה ו-6 גבישי הקול באנגלית!
         </p>
       </div>
     </section>
@@ -162,13 +162,13 @@
         ⚡ שלב 1: טעינת הסוללה (<span id="tab-battery-count">0/6</span>)
       </button>
       <button type="button" class="stage-tab" data-target="screen-stage1" id="tab-stage1">
-        💎 שלב 2: גבישי הקול (<span id="tab-crystals-count">0/4</span>)
+        💎 שלב 2: גבישי הקול (<span id="tab-crystals-count">0/6</span>)
       </button>
       <button type="button" class="stage-tab locked-tab" data-target="screen-stage2" id="tab-stage2">
-        <span id="tab-stage2-lock">🔒</span> שלב 3: מנועי משפט (<span id="tab-engines-count">0/2</span>)
+        <span id="tab-stage2-lock">🔒</span> שלב 3: מנועי משפט (<span id="tab-engines-count">0/6</span>)
       </button>
       <button type="button" class="stage-tab locked-tab" data-target="screen-stage3" id="tab-stage3">
-        <span id="tab-stage3-lock">🔒</span> שלב 4: קרב הבוס זורג (<span id="tab-boss-count">3🛡️</span>)
+        <span id="tab-stage3-lock">🔒</span> שלב 4: קרב הבוס זורג (<span id="tab-boss-count">6🛡️</span>)
       </button>
       <button type="button" class="stage-tab arcade-tab-highlight" data-target="screen-arcade" id="tab-arcade">🕹️ אולם משחקי חלל (3 משחקים!)</button>
       <button type="button" class="stage-tab hidden" data-target="screen-victory" id="tab-victory">
@@ -211,11 +211,11 @@
             <div class="quest-stage-icon" aria-hidden="true">💎🎙️</div>
             <h3 class="quest-stage-title">שלב 2: מערת גבישי הקול</h3>
             <p class="quest-stage-desc">
-              אמרו מילים באנגלית בקול ברור (לפחות 2 כוכבים ⭐⭐) כדי להטעין 4 גבישי קול מתוך סבב המילים הפעיל!
+              אמרו מילים באנגלית בקול ברור (לפחות 2 כוכבים ⭐⭐) כדי להטעין 6 גבישי קול מתוך סבב המילים הפעיל!
             </p>
           </div>
           <div>
-            <div class="stage-req-box" id="hub-progress-stage1">💎 התקדמות: 0 / 4 גבישים טעונים (מתוך 8 מילים בסבב)</div>
+            <div class="stage-req-box" id="hub-progress-stage1">💎 התקדמות: 0 / 6 גבישים טעונים (מתוך 8 מילים בסבב)</div>
             <button type="button" class="btn btn-primary" style="width:100%; margin-top:10px;" id="btn-enter-stage1">
               🚀 כניסה לגבישי הקול
             </button>
@@ -229,11 +229,11 @@
             <div class="quest-stage-icon" aria-hidden="true">🔧🛸</div>
             <h3 class="quest-stage-title">שלב 3: מוסך קודי המנוע</h3>
             <p class="quest-stage-desc">
-              הרכיבו משפטי תקשורת שימושיים באנגלית וקראו אותם בקול למיקרופון כדי לתקן את 2 כנפי המנוע של החללית!
+              הרכיבו משפטי תקשורת שימושיים באנגלית וקראו אותם בקול למיקרופון כדי לתקן 6 מנועי משפט של החללית!
             </p>
           </div>
           <div>
-            <div class="stage-req-box" id="hub-progress-stage2">🔒 דרישה לפתיחה: טענו 4 גבישי קול</div>
+            <div class="stage-req-box" id="hub-progress-stage2">🔒 דרישה לפתיחה: טענו 6 גבישי קול</div>
             <button type="button" class="btn btn-primary" style="width:100%; margin-top:10px;" id="btn-enter-stage2" disabled>
               🔒 השלימו את גבישי הקול קודם
             </button>
@@ -247,11 +247,11 @@
             <div class="quest-stage-icon" aria-hidden="true">👾🛡️</div>
             <h3 class="quest-stage-title">שלב 4: קרב הבוס — זורג שומר השער!</h3>
             <p class="quest-stage-desc">
-              זורג החייזר המבולבל חוסם את מסלול ההמראה עם 3 מגנים (🛡️🛡️🛡️)! ענו לו במשפטי שיחה באנגלית כדי לשבור את המגנים!
+              זורג החייזר המבולבל חוסם את מסלול ההמראה עם 6 מגנים (🛡️🛡️🛡️🛡️🛡️🛡️)! ענו לו במשפטי שיחה באנגלית כדי לשבור את המגנים!
             </p>
           </div>
           <div>
-            <div class="stage-req-box" id="hub-progress-stage3">🔒 דרישה לפתיחה: תקנו 2 מנועי משפט</div>
+            <div class="stage-req-box" id="hub-progress-stage3">🔒 דרישה לפתיחה: תקנו 6 מנועי משפט</div>
             <button type="button" class="btn btn-primary" style="width:100%; margin-top:10px;" id="btn-enter-stage3" disabled>
               🔒 השלימו את מנועי המשפט קודם
             </button>
@@ -318,7 +318,7 @@
       <div class="screen-header">
         <div>
           <h2 class="screen-title">💎 שלב 2: מערת גבישי הקול</h2>
-          <p class="screen-subtitle">בחרו מילה מתוך 8 המילים בסבב הנוכחי, הקשיבו להגייה, ואמרו אותה באנגלית כדי להטעין 4 גבישי קול!</p>
+          <p class="screen-subtitle">בחרו מילה מתוך 8 המילים בסבב הנוכחי, הקשיבו להגייה, ואמרו אותה באנגלית כדי להטעין 6 גבישי קול!</p>
         </div>
         <div class="audio-actions-row">
           <button type="button" class="btn btn-gold" onclick="window.rerollRotation && window.rerollRotation()">🎲 הגרל 8 מילים אחרות</button>
@@ -376,10 +376,10 @@
       <div class="screen-header">
         <div>
           <h2 class="screen-title">🔧 שלב 3: מוסך קודי המנוע</h2>
-          <p class="screen-subtitle">הרכיבו את משפט התקשורת בסדר הנכון ואז קראו אותו בקול למיקרופון כדי לתקן 2 מנועים!</p>
+          <p class="screen-subtitle">הרכיבו את משפט התקשורת בסדר הנכון ואז קראו אותו בקול למיקרופון כדי לתקן 6 מנועים!</p>
         </div>
         <div class="audio-actions-row">
-          <button type="button" class="btn btn-gold" onclick="window.rerollRotation && window.rerollRotation()">🎲 הגרל 4 משפטים חדשים</button>
+          <button type="button" class="btn btn-gold" onclick="window.rerollRotation && window.rerollRotation()">🎲 הגרל 6 משפטים חדשים</button>
           <button type="button" class="btn btn-outline" data-back-hub>⬅️ חזרה למפה</button>
         </div>
       </div>
@@ -425,7 +425,7 @@
       <div class="screen-header">
         <div>
           <h2 class="screen-title">👾 שלב 4: קרב הבוס — זורג שומר השער!</h2>
-          <p class="screen-subtitle">בחרו את התשובה הנכונה ואמרו אותה באנגלית בקול כדי לירות קרן לייזר ולשבור את 3 המגנים של זורג!</p>
+          <p class="screen-subtitle">בחרו את התשובה הנכונה ואמרו אותה באנגלית בקול כדי לירות קרן לייזר ולשבור את 6 המגנים של זורג!</p>
         </div>
         <button type="button" class="btn btn-outline" data-back-hub>⬅️ חזרה למפה</button>
       </div>
@@ -437,11 +437,11 @@
             <div class="zorg-avatar" id="zorg-avatar" aria-hidden="true">👾</div>
             <div>
               <h3 style="font-size:1.3rem; font-weight:800; color:#f9a8d4;">זורג החייזר המבולבל — שומר השער</h3>
-              <p style="font-size:0.92rem; color:#e2e8f0;" id="zorg-round-label">שאלה 1 מתוך 3</p>
+              <p style="font-size:0.92rem; color:#e2e8f0;" id="zorg-round-label">שאלה 1 מתוך 6</p>
             </div>
           </div>
           <div class="zorg-shields" id="zorg-shields-display" aria-label="מגני הבוס של זורג">
-            🛡️ 🛡️ 🛡️
+            🛡️ 🛡️ 🛡️ 🛡️ 🛡️ 🛡️
           </div>
         </div>
 
@@ -493,7 +493,7 @@
           ניצחון אדיר! החללית של קוסמו שוגרה לחלל!
         </h2>
         <p class="screen-subtitle" style="font-size:1.1rem; max-width:600px;">
-          שברתם את כל 3 המגנים של זורג, תיקנתם את החללית ל-100%, והועליתם לדרגת <strong>קפטן אנגלית 🥇</strong>!
+          שברתם את כל 6 המגנים של זורג, תיקנתם את החללית ל-100%, והועליתם לדרגת <strong>קפטן אנגלית 🥇</strong>!
         </p>
 
         <div class="rank-badge" style="font-size:1.15rem; padding:10px 22px;">
@@ -687,7 +687,7 @@
     </div>
   </dialog>
 
-  <script src="app.js?v=20261204a"></script>
-  <script src="arcade.js?v=20261204a"></script>
+  <script src="app.js?v=20261204b"></script>
+  <script src="arcade.js?v=20261204b"></script>
 </body>
 </html>
