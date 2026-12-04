@@ -28,6 +28,8 @@
     readingHintOpen: {},
     readingAnswers: {},
     readingChecked: {},
+    readingWrittenOk: {},     // { itemId: true } — written fill answer verified, awaiting read-aloud
+    readingSpeakState: {},    // { itemId: { recording, statusMsg, transcript, evalRes, manualWords, blobUrl } }
 
     clozeSelectedWord: null,
     clozeAssignments: {},
@@ -53,6 +55,10 @@
   };
 
   let hostApi = null;
+  let u3Recorder = null;
+  let u3RecChunks = [];
+  let u3SpeechRec = null;
+  let u3AutoStopTimer = null;
 
   function ensureUnit3State(state) {
     if (!state.unit3 || typeof state.unit3 !== 'object') {
@@ -432,6 +438,7 @@
       btn.addEventListener('click', () => {
         const nextSt = btn.getAttribute('data-u3-station');
         if (nextSt) {
+          stopActiveU3Recording();
           u3.activeStation = nextSt;
           ui.highlightedReadingLine = null;
           hostApi.saveState();
@@ -472,6 +479,7 @@
   }
 
   function resetEphemeralForExamChange() {
+    stopActiveU3Recording();
     ui.highlightedReadingLine = null;
     ui.clozeSelectedWord = null;
     ui.clozeAssignments = {};
@@ -524,34 +532,140 @@
   }
 
   /* ==========================================================================
-   * 3A. READING COMPREHENSION STATION (Text Detective + Yellow Evidence)
+   * 3A. READING COMPREHENSION STATION (Continuous Passage + Q1 Read-Aloud)
    * ========================================================================== */
+  function buildFullFillSentence(item) {
+    const afterTrim = String(item.after || '').trim();
+    if (!afterTrim || /^[.!?]/.test(afterTrim)) {
+      return `${item.before} ${item.displayAnswer}${afterTrim || '.'}`;
+    }
+    return `${item.before} ${item.displayAnswer} ${afterTrim}`;
+  }
+
+  function renderContinuousPassage(reading, highlightIdx) {
+    const groups = Array.isArray(reading.paragraphs) && reading.paragraphs.length
+      ? reading.paragraphs
+      : [reading.lines.map((_, i) => i)];
+
+    return groups.map(indices => {
+      const spans = indices.map(idx => {
+        const line = reading.lines[idx];
+        if (!line) return '';
+        const isHL = highlightIdx === idx;
+        return `<span class="u3-passage-sent ${isHL ? 'evidence-hl' : ''}" data-sent-idx="${idx}">${escapeHtml(line)}</span>`;
+      }).filter(Boolean).join(' ');
+      return `<p class="u3-passage-para ltr-text">${spans}</p>`;
+    }).join('');
+  }
+
+  function stopActiveU3Recording() {
+    if (u3AutoStopTimer) {
+      clearTimeout(u3AutoStopTimer);
+      u3AutoStopTimer = null;
+    }
+    if (u3SpeechRec) {
+      try { u3SpeechRec.stop(); } catch (e) {}
+      u3SpeechRec = null;
+    }
+    if (u3Recorder && u3Recorder.state === 'recording') {
+      try { u3Recorder.stop(); } catch (e) {}
+    }
+  }
+
   function renderReadingStation(stage, exam, u3, rootContainer) {
     const r = exam.reading;
 
-    const linesHtml = r.lines.map((line, idx) => {
-      const isHL = ui.highlightedReadingLine === idx;
-      return `
-        <div class="u3-reading-line ${isHL ? 'evidence-hl' : ''}" data-line-idx="${idx}">
-          <button type="button" class="u3-line-speak" data-speak-line="${idx}" title="הקרא שורה זו">🔊</button>
-          <span class="u3-line-num">${idx + 1}.</span>
-          <span class="ltr-text">${escapeHtml(line)}</span>
-        </div>
-      `;
-    }).join('');
+    const passageHtml = renderContinuousPassage(r, ui.highlightedReadingLine);
 
     const fillHtml = r.fillItems.map((item, idx) => {
       const done = Boolean(u3.completedItems[item.id]);
-      const val = ui.readingAnswers[item.id] ?? (done ? item.displayAnswer : '');
+      const writtenOk = done || Boolean(ui.readingWrittenOk[item.id]);
+      const val = ui.readingAnswers[item.id] ?? (writtenOk ? item.displayAnswer : '');
       const status = ui.readingChecked[item.id];
       const hintOpen = Boolean(ui.readingHintOpen[item.id]);
+      const fullSentence = buildFullFillSentence(item);
+      const sp = ui.readingSpeakState[item.id] || {};
+
+      let readAloudHtml = '';
+      if (writtenOk) {
+        let verifyHtml = '';
+        if (sp.evalRes && sp.transcript) {
+          const pillsHtml = sp.evalRes.words.map(w => `
+            <span class="${w.ok ? 'read-word-ok' : 'read-word-miss'}">
+              ${escapeHtml(w.word)} ${w.ok ? '✓' : '✗'}
+            </span>
+          `).join('');
+          if (sp.evalRes.passed) {
+            verifyHtml = `
+              <div class="u3-read-verify pass">
+                <div>✅ <strong>הקראה מצוינת! (${sp.evalRes.accuracy}% דיוק)</strong> · זוהה: <span class="ltr-text">"${escapeHtml(sp.transcript)}"</span></div>
+                <div class="reading-words-row">${pillsHtml}</div>
+              </div>
+            `;
+          } else {
+            verifyHtml = `
+              <div class="u3-read-verify fail">
+                <div>❌ <strong>נסו להקריא שוב בבירור (${sp.evalRes.accuracy}% דיוק)</strong> · המיקרופון שמע: <span class="ltr-text">"${escapeHtml(sp.transcript)}"</span></div>
+                <div class="reading-words-row">${pillsHtml}</div>
+              </div>
+            `;
+          }
+        } else if (sp.manualWords && sp.manualWords.length) {
+          const okCnt = sp.manualWords.filter(w => w.ok).length;
+          const pct = Math.round((okCnt / sp.manualWords.length) * 100);
+          const canConfirm = pct >= 70;
+          verifyHtml = `
+            <div class="u3-read-verify manual">
+              <div style="margin-bottom:4px;">🎧 <strong>בקרת הקראה מילה-מילה</strong> — לחצו על כל מילה שהקראתם בקול ובברור (${pct}%):</div>
+              <div class="reading-words-row">
+                ${sp.manualWords.map((w, wi) => `
+                  <button type="button" class="${w.ok ? 'read-word-ok' : 'read-word-miss'} read-word-tap"
+                    data-u3-manual-item="${item.id}" data-u3-manual-word="${wi}">
+                    ${escapeHtml(w.word)} ${w.ok ? '✓' : '👆'}
+                  </button>
+                `).join('')}
+              </div>
+              ${canConfirm ? `
+                <div style="margin-top:6px;">
+                  <button type="button" class="btn btn-success btn-sm" data-u3-confirm-read="${item.id}">
+                    ✅ אישור — הקראתי את המשפט בקול!
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        readAloudHtml = `
+          <div class="u3-read-aloud-box ${done ? 'completed' : ''}">
+            <div class="u3-read-aloud-head">
+              <span>${done ? '✅ <strong>המשפט הושלם והוקרא בקול!</strong>' : '🎤 <strong>כתיבה נכונה! עכשיו הקריאו את המשפט המלא בקול כדי להשלים:</strong>'}</span>
+            </div>
+            <div class="u3-read-aloud-sentence ltr-text">"${escapeHtml(fullSentence)}"</div>
+            <div class="u3-q-actions">
+              ${sp.recording ? `
+                <button type="button" class="btn btn-warning btn-sm" data-u3-stop-rec="${item.id}">⏹️ סיימתי להקריא — בדוק אותי</button>
+              ` : `
+                <button type="button" class="btn btn-primary btn-sm" data-u3-start-rec="${item.id}">
+                  🎙️ ${done ? 'הקריאו שוב בקול' : 'הקליטו והקריאו את המשפט בקול'}
+                </button>
+              `}
+              <button type="button" class="btn btn-secondary btn-sm" data-u3-hear-fill="${item.id}">🔊 שמעו דוגמה</button>
+              ${sp.blobUrl ? `<button type="button" class="btn btn-secondary btn-sm" data-u3-replay-rec="${item.id}">🔁 שמע את קולי</button>` : ''}
+            </div>
+            ${sp.statusMsg ? `<div class="u3-read-status">${sp.statusMsg}</div>` : ''}
+            ${verifyHtml}
+          </div>
+        `;
+      }
+
       return `
-        <div class="u3-q-row ${done ? 'is-done' : ''}">
+        <div class="u3-q-row ${done ? 'is-done' : writtenOk ? 'is-written-ok' : ''}">
           <div class="u3-q-main">
             <span class="u3-q-letter">${String.fromCharCode(97 + idx)}.</span>
             <div class="ltr-inline-sentence">
               <span>${escapeHtml(item.before)}</span>
-              <input type="text" class="u3-inline-input ${status === 'ok' ? 'ok' : status === 'err' ? 'err' : ''}"
+              <input type="text" class="u3-inline-input ${writtenOk ? 'ok' : status === 'err' ? 'err' : ''}"
                 data-fill-id="${item.id}" value="${escapeHtml(val)}" placeholder="..." autocomplete="off" spellcheck="false" />
               <span>${escapeHtml(item.after)}</span>
             </div>
@@ -559,10 +673,11 @@
           <div class="u3-q-actions">
             <button type="button" class="btn btn-primary btn-sm" data-check-fill="${item.id}">בדיקה</button>
             <button type="button" class="btn btn-warning btn-sm" data-hint-read="${item.id}" data-ev-line="${item.evidenceLine}">🔦 רמז בטקסט</button>
-            ${done ? '<span class="u3-ok-tag">✅ נכון!</span>' : ''}
+            ${done ? '<span class="u3-ok-tag">✅ הושלם + הוקרא!</span>' : writtenOk ? '<span class="u3-pending-speak-tag">🎤 מחכה להקראה בקול</span>' : ''}
           </div>
-          ${status === 'err' ? `<div class="u3-inline-feedback err">כמעט! בדקו את השורה המסומנת בצהוב בטקסט (שורה ${item.evidenceLine + 1}) והעתיקו משם את המילה.</div>` : ''}
+          ${status === 'err' ? `<div class="u3-inline-feedback err">כמעט! בדקו את האזור המודגש בצהוב בתוך הקטע והעתיקו משם את המילה.</div>` : ''}
           ${hintOpen ? `<div class="u3-inline-feedback hint">💡 ${item.hint}</div>` : ''}
+          ${readAloudHtml}
         </div>
       `;
     }).join('');
@@ -599,7 +714,7 @@
             <button type="button" class="u3-yn-btn ${chosen === 'no' ? (item.answer === 'no' ? 'correct' : 'wrong') : ''}" data-yn-id="${item.id}" data-yn-val="no">no (לא נכון)</button>
             <button type="button" class="btn btn-warning btn-sm" data-hint-read="${item.id}" data-ev-line="${item.evidenceLine}">🔦</button>
           </div>
-          ${status === 'err' ? `<div class="u3-inline-feedback err">בדקו שוב מול שורה ${item.evidenceLine + 1} בטקסט (הדגשנו אותה בצהוב!).</div>` : ''}
+          ${status === 'err' ? `<div class="u3-inline-feedback err">בדקו שוב מול האזור המודגש בצהוב בתוך הקטע!</div>` : ''}
           ${hintOpen ? `<div class="u3-inline-feedback hint">💡 ${item.hint}</div>` : ''}
         </div>
       `;
@@ -609,21 +724,20 @@
       <div class="practice-card">
         <div class="u3-station-header">
           <div>
-            <h2>📖 3A. הבנת הנקרא — "בלש טקסט"</h2>
-            <p class="u3-muted-small">טיפ לציון 100: לא מנחשים מהזיכרון! לוחצים על 🔦 כדי למצוא את שורת ההוכחה בטקסט ומעתיקים במדויק.</p>
+            <h2>📖 3A. הבנת הנקרא — קריאה עצמאית + הקראה בקול</h2>
+            <p class="u3-muted-small">קראו את הקטע ברצף בעצמכם. במשימה 1 — אחרי שמשלימים נכון, <b>מקריאים את המשפט המלא בקול</b>! לחיצה על 🔦 מדגישה בצהוב את האזור הרלוונטי בקטע.</p>
           </div>
-          <button type="button" class="btn btn-secondary" id="u3-speak-passage">🔊 הקרא את כל הקטע</button>
         </div>
 
         <div class="u3-reading-split">
           <aside class="u3-passage-box">
             <div class="u3-passage-title ltr-text">${escapeHtml(r.title)}</div>
-            <div class="u3-passage-lines">${linesHtml}</div>
+            <div class="u3-passage-body">${passageHtml}</div>
           </aside>
 
           <div class="u3-reading-qs">
             <div class="u3-subblock">
-              <h3>1. השלימו את המשפטים לפי הקטע</h3>
+              <h3>1. השלימו את המשפטים לפי הקטע — ואז הקריאו בקול 🎤</h3>
               ${fillHtml}
             </div>
 
@@ -634,7 +748,7 @@
               </div>
               <div class="u3-mcq-prompt ltr-text">${escapeHtml(r.mcq.prompt)}</div>
               <div class="u3-choice-row">${mcqChoicesHtml}</div>
-              ${mcqStatus === 'err' ? `<div class="u3-inline-feedback err">לא בדיוק — בדקו את שורה ${r.mcq.evidenceLine + 1} בטקסט!</div>` : ''}
+              ${mcqStatus === 'err' ? `<div class="u3-inline-feedback err">לא בדיוק — בדקו את האזור המודגש בצהוב בקטע!</div>` : ''}
               ${mcqDone ? `<div class="u3-inline-feedback ok">✅ מצוין! מצאתם את התשובה ישירות בטקסט!</div>` : ''}
               ${mcqHint ? `<div class="u3-inline-feedback hint">💡 ${r.mcq.hint}</div>` : ''}
             </div>
@@ -650,19 +764,7 @@
       </div>
     `;
 
-    // Bind speak passage & lines
-    const speakAllBtn = stage.querySelector('#u3-speak-passage');
-    if (speakAllBtn) {
-      speakAllBtn.addEventListener('click', () => hostApi.speakEnglish(`${r.title}. ${r.lines.join(' ')}`));
-    }
-    stage.querySelectorAll('[data-speak-line]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.getAttribute('data-speak-line'));
-        if (!Number.isNaN(idx) && r.lines[idx]) hostApi.speakEnglish(r.lines[idx]);
-      });
-    });
-
-    // Bind fill inputs & checks
+    // Bind fill inputs & checks (step 1: verify writing -> unlock step 2: read aloud!)
     const checkFill = (itemId) => {
       const item = r.fillItems.find(i => i.id === itemId);
       if (!item) return;
@@ -673,9 +775,8 @@
       const isOk = item.answers.some(a => normalizeSimple(a) === norm);
       if (isOk) {
         ui.readingChecked[itemId] = 'ok';
+        ui.readingWrittenOk[itemId] = true;
         ui.highlightedReadingLine = item.evidenceLine;
-        markItemDone(exam.id, 'reading', itemId);
-        hostApi.speakEnglish(`${item.before} ${item.displayAnswer} ${item.after}`);
       } else {
         ui.readingChecked[itemId] = 'err';
         ui.highlightedReadingLine = item.evidenceLine;
@@ -698,6 +799,183 @@
 
     stage.querySelectorAll('[data-check-fill]').forEach(btn => {
       btn.addEventListener('click', () => checkFill(btn.getAttribute('data-check-fill')));
+    });
+
+    // Bind Q1 Read-Aloud recording & verification
+    function evaluateFillSpeech(item, transcriptText, blobUrl) {
+      const fullSentence = buildFullFillSentence(item);
+      const cleanTranscript = String(transcriptText || '').trim();
+      const evaluator = hostApi.evaluateReadingAloud;
+      const evalRes = evaluator
+        ? evaluator(fullSentence, cleanTranscript)
+        : { passed: true, accuracy: 100, words: fullSentence.split(/\s+/).map(w => ({ word: w, ok: true })) };
+
+      const sp = ui.readingSpeakState[item.id] || {};
+      sp.recording = false;
+      if (blobUrl) sp.blobUrl = blobUrl;
+
+      if (cleanTranscript) {
+        sp.transcript = cleanTranscript;
+        sp.evalRes = evalRes;
+        sp.manualWords = null;
+        if (evalRes.passed) {
+          sp.statusMsg = '🎉 כל הכבוד! ההקראה אומתה בהצלחה!';
+          markItemDone(exam.id, 'reading', item.id);
+        } else {
+          sp.statusMsg = '🔊 הקשיבו לדוגמה ונסו להקריא שוב את המילים האדומות.';
+          hostApi.speakEnglish(fullSentence);
+        }
+      } else {
+        // Fallback when browser STT returned empty (e.g. Safari/no STT)
+        sp.transcript = '';
+        sp.evalRes = null;
+        sp.manualWords = evalRes.words.map(w => ({ word: w.word, ok: false }));
+        sp.statusMsg = blobUrl
+          ? '🔊 משמיע את ההקלטה שלכם — סמנו למטה כל מילה שהקראתם ברור!'
+          : '👆 סמנו למטה כל מילה שהקראתם בקול ובברור:';
+      }
+
+      ui.readingSpeakState[item.id] = sp;
+      if (blobUrl) {
+        try {
+          const audio = new Audio(blobUrl);
+          audio.play().catch(() => {});
+        } catch (e) {}
+      }
+      renderUnit3Shell(rootContainer);
+    }
+
+    stage.querySelectorAll('[data-u3-hear-fill]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = r.fillItems.find(i => i.id === btn.getAttribute('data-u3-hear-fill'));
+        if (item) hostApi.speakEnglish(buildFullFillSentence(item));
+      });
+    });
+
+    stage.querySelectorAll('[data-u3-replay-rec]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sp = ui.readingSpeakState[btn.getAttribute('data-u3-replay-rec')];
+        if (sp && sp.blobUrl) {
+          try { new Audio(sp.blobUrl).play().catch(() => {}); } catch (e) {}
+        }
+      });
+    });
+
+    stage.querySelectorAll('[data-u3-start-rec]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const itemId = btn.getAttribute('data-u3-start-rec');
+        const item = r.fillItems.find(i => i.id === itemId);
+        if (!item) return;
+
+        stopActiveU3Recording();
+        const fullSentence = buildFullFillSentence(item);
+        ui.readingSpeakState[itemId] = {
+          ...(ui.readingSpeakState[itemId] || {}),
+          recording: true,
+          statusMsg: `🎙️ מקליט עכשיו... הקריאו בקול: "${fullSentence}"`,
+          transcript: '',
+          evalRes: null,
+          manualWords: null
+        };
+        renderUnit3Shell(rootContainer);
+
+        let sttText = '';
+        let finished = false;
+        const finishOnce = (blobUrl) => {
+          if (finished) return;
+          finished = true;
+          if (u3AutoStopTimer) {
+            clearTimeout(u3AutoStopTimer);
+            u3AutoStopTimer = null;
+          }
+          if (u3SpeechRec) {
+            try { u3SpeechRec.stop(); } catch (e) {}
+            u3SpeechRec = null;
+          }
+          evaluateFillSpeech(item, sttText, blobUrl);
+        };
+
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRec) {
+          try {
+            u3SpeechRec = new SpeechRec();
+            u3SpeechRec.lang = 'en-US';
+            u3SpeechRec.interimResults = false;
+            u3SpeechRec.onresult = (e) => {
+              if (e.results && e.results[0] && e.results[0][0]) {
+                sttText = e.results[0][0].transcript;
+              }
+            };
+            u3SpeechRec.start();
+          } catch (e) {}
+        }
+
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            u3RecChunks = [];
+            u3Recorder = new MediaRecorder(stream);
+            u3Recorder.ondataavailable = (e) => {
+              if (e.data && e.data.size > 0) u3RecChunks.push(e.data);
+            };
+            u3Recorder.onstop = () => {
+              stream.getTracks().forEach(t => t.stop());
+              let blobUrl = null;
+              if (u3RecChunks.length > 0) {
+                blobUrl = URL.createObjectURL(new Blob(u3RecChunks, { type: 'audio/webm' }));
+              }
+              finishOnce(blobUrl);
+            };
+            u3Recorder.start();
+            u3AutoStopTimer = setTimeout(() => {
+              if (u3Recorder && u3Recorder.state === 'recording') u3Recorder.stop();
+            }, 5500);
+            return;
+          } catch (e) {
+            // Mic denied or unavailable — fall through to manual fallback
+          }
+        }
+
+        u3AutoStopTimer = setTimeout(() => finishOnce(null), 2200);
+      });
+    });
+
+    stage.querySelectorAll('[data-u3-stop-rec]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const itemId = btn.getAttribute('data-u3-stop-rec');
+        const item = r.fillItems.find(i => i.id === itemId);
+        if (u3Recorder && u3Recorder.state === 'recording') {
+          stopActiveU3Recording();
+        } else if (item) {
+          stopActiveU3Recording();
+          evaluateFillSpeech(item, '', null);
+        }
+      });
+    });
+
+    stage.querySelectorAll('[data-u3-manual-item]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const itemId = btn.getAttribute('data-u3-manual-item');
+        const wi = Number(btn.getAttribute('data-u3-manual-word'));
+        const sp = ui.readingSpeakState[itemId];
+        if (sp && sp.manualWords && sp.manualWords[wi]) {
+          sp.manualWords[wi].ok = !sp.manualWords[wi].ok;
+          renderUnit3Shell(rootContainer);
+        }
+      });
+    });
+
+    stage.querySelectorAll('[data-u3-confirm-read]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const itemId = btn.getAttribute('data-u3-confirm-read');
+        const sp = ui.readingSpeakState[itemId];
+        if (sp) {
+          sp.manualWords = null;
+          sp.statusMsg = '🎉 כל הכבוד! הקראתם את המשפט בקול!';
+        }
+        markItemDone(exam.id, 'reading', itemId);
+        renderUnit3Shell(rootContainer);
+      });
     });
 
     // Bind MCQ
@@ -1853,8 +2131,8 @@
           <div class="u3-part-header">חלק א׳ – הבנת הנקרא (25 נקודות)</div>
           <div class="u3-passage-box exam-mode">
             <div class="u3-passage-title ltr-text">${escapeHtml(r.title)}</div>
-            <div class="u3-passage-lines">
-              ${r.lines.map(line => `<div class="u3-reading-line"><span class="ltr-text">${escapeHtml(line)}</span></div>`).join('')}
+            <div class="u3-passage-body">
+              ${renderContinuousPassage(r, null)}
             </div>
           </div>
 

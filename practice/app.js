@@ -1788,6 +1788,7 @@
       window.Unit3Engine.render(main, {
         state,
         speakEnglish,
+        evaluateReadingAloud,
         saveState,
         addToReviewQueue,
         removeFromReviewQueue

@@ -2023,3 +2023,108 @@ h1, h2, h3, .question-prompt {
     position: static;
   }
 }
+
+
+/* Continuous Reading Passage Paragraphs + Inline Evidence Highlight + Q1 Read-Aloud */
+.u3-passage-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.u3-passage-para {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.8;
+  font-weight: 600;
+  color: #1e293b;
+  text-align: left;
+}
+
+.u3-passage-sent {
+  border-radius: 5px;
+  padding: 1px 2px;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.u3-passage-sent.evidence-hl {
+  background: #fde047;
+  box-shadow: 0 0 0 2px #eab308;
+  font-weight: 800;
+}
+
+.u3-q-row.is-written-ok {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.u3-pending-speak-tag {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #1d4ed8;
+  background: #dbeafe;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.u3-read-aloud-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: #ffffff;
+  border: 2px solid #93c5fd;
+  border-radius: 10px;
+}
+
+.u3-read-aloud-box.completed {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.u3-read-aloud-head {
+  font-size: 0.84rem;
+  color: #1e3a8a;
+  margin-bottom: 4px;
+}
+
+.u3-read-aloud-box.completed .u3-read-aloud-head {
+  color: #166534;
+}
+
+.u3-read-aloud-sentence {
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.u3-read-status {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary-hover);
+}
+
+.u3-read-verify {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+}
+
+.u3-read-verify.pass {
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #14532d;
+}
+
+.u3-read-verify.fail {
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  color: #7f1d1d;
+}
+
+.u3-read-verify.manual {
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  color: #78350f;
+}

@@ -299,6 +299,7 @@ const UNIT3_EXAMS = [
     subtitle: 'שחזור מלא של כל 4 עמודי המבחן · 34 שאלות · 100 נקודות',
     reading: {
       title: "Tim's Birthday",
+      paragraphs: [[0, 1, 2], [3, 4, 5, 6], [7, 8, 9]],
       lines: [
         "This is Tim.",
         "It is his birthday.",
@@ -320,7 +321,7 @@ const UNIT3_EXAMS = [
           displayAnswer: 'eleven',
           evidenceLine: 2,
           points: 3,
-          hint: 'חפשו בשורה 3 את המספר של הגיל של טים (years old).'
+          hint: 'חפשו באזור המודגש בקטע את המספר של הגיל של טים (years old).'
         },
         {
           id: 'e1-r2',
@@ -330,7 +331,7 @@ const UNIT3_EXAMS = [
           displayAnswer: 'food',
           evidenceLine: 3,
           points: 3,
-          hint: 'חפשו בשורה 4 את המילה family brings ___.'
+          hint: 'חפשו באזור המודגש בקטע את הביטוי family brings ___.'
         },
         {
           id: 'e1-r3',
@@ -340,7 +341,7 @@ const UNIT3_EXAMS = [
           displayAnswer: 'milkshakes',
           evidenceLine: 5,
           points: 3,
-          hint: 'חפשו בשורה 6 מה אבא מביא (father brings banana ___).'
+          hint: 'חפשו באזור המודגש בקטע מה אבא מביא (father brings banana ___).'
         },
         {
           id: 'e1-r4',
@@ -350,7 +351,7 @@ const UNIT3_EXAMS = [
           displayAnswer: 'a gift',
           evidenceLine: 7,
           points: 3,
-          hint: 'חפשו בשורה 8 מה סבא מביא (grandfather brings ___).'
+          hint: 'חפשו באזור המודגש בקטע מה סבא מביא (grandfather brings ___).'
         }
       ],
       mcq: {
@@ -360,7 +361,7 @@ const UNIT3_EXAMS = [
         answer: 'a mouth',
         evidenceLine: 8,
         points: 3,
-        hint: 'קראו את שורה 9: "It has a mouth and teeth."'
+        hint: 'קראו את המשפט המודגש בקטע: "It has a mouth and teeth."'
       },
       yesNoItems: [
         {
@@ -369,7 +370,7 @@ const UNIT3_EXAMS = [
           answer: 'no',
           evidenceLine: 2,
           points: 2,
-          hint: 'בשורה 3 כתוב eleven (11), לא twelve (12)!'
+          hint: 'בקטע המודגש כתוב eleven (11), לא twelve (12)!'
         },
         {
           id: 'e1-r7',
@@ -377,7 +378,7 @@ const UNIT3_EXAMS = [
           answer: 'no',
           evidenceLine: 7,
           points: 2,
-          hint: 'בשורה 8 סבא מביא מתנה (a gift). אמא מכינה את העוגה!'
+          hint: 'בקטע המודגש סבא מביא מתנה (a gift). אמא מכינה את העוגה!'
         },
         {
           id: 'e1-r8',
@@ -385,7 +386,7 @@ const UNIT3_EXAMS = [
           answer: 'yes',
           evidenceLine: 4,
           points: 2,
-          hint: 'בדקו בשורה 5: "His grandmother brings fruit."'
+          hint: 'בדקו במשפט המודגש בקטע: "His grandmother brings fruit."'
         },
         {
           id: 'e1-r9',
@@ -393,7 +394,7 @@ const UNIT3_EXAMS = [
           answer: 'no',
           evidenceLine: 5,
           points: 2,
-          hint: 'בדקו בשורה 6: banana milkshakes — לא chocolate!'
+          hint: 'בדקו במשפט המודגש בקטע: banana milkshakes — לא chocolate!'
         },
         {
           id: 'e1-r10',
@@ -401,7 +402,7 @@ const UNIT3_EXAMS = [
           answer: 'yes',
           evidenceLine: 6,
           points: 2,
-          hint: 'בדקו בשורה 7: "His mother makes his favorite cake."'
+          hint: 'בדקו במשפט המודגש בקטע: "His mother makes his favorite cake."'
         }
       ]
     },
@@ -765,6 +766,7 @@ const UNIT3_EXAMS = [
     subtitle: 'מבחן מלא חדש באותו מבנה · 32 שאלות · 100 נקודות',
     reading: {
       title: "Dana's Sunday",
+      paragraphs: [[0, 1, 2], [3, 4, 5], [6, 7]],
       lines: [
         "This is Dana.",
         "Today is Sunday.",
@@ -784,7 +786,7 @@ const UNIT3_EXAMS = [
           displayAnswer: 'Sunday',
           evidenceLine: 1,
           points: 3,
-          hint: 'חפשו בשורה 2 איזה יום היום (Today is ___).'
+          hint: 'חפשו באזור המודגש בקטע איזה יום היום (Today is ___).'
         },
         {
           id: 'e2-r2',
@@ -794,7 +796,7 @@ const UNIT3_EXAMS = [
           displayAnswer: 'kitchen',
           evidenceLine: 3,
           points: 3,
-          hint: 'חפשו בשורה 4 באיזה חדר דנה נמצאת (in the ___).'
+          hint: 'חפשו באזור המודגש בקטע באיזה חדר דנה נמצאת (in the ___).'
         },
         {
           id: 'e2-r3',
@@ -804,7 +806,7 @@ const UNIT3_EXAMS = [
           displayAnswer: 'sandwich',
           evidenceLine: 4,
           points: 3,
-          hint: 'חפשו בשורה 5 מה דנה מכינה (makes a cheese ___).'
+          hint: 'חפשו באזור המודגש בקטע מה דנה מכינה (makes a cheese ___).'
         }
       ],
       mcq: {
@@ -814,7 +816,7 @@ const UNIT3_EXAMS = [
         answer: 'cold water',
         evidenceLine: 5,
         points: 4,
-        hint: 'בדקו בשורה 6: "Tom is thirsty. He drinks cold water."'
+        hint: 'בדקו במשפט המודגש בקטע: "Tom is thirsty. He drinks cold water."'
       },
       yesNoItems: [
         {
@@ -823,7 +825,7 @@ const UNIT3_EXAMS = [
           answer: 'no',
           evidenceLine: 2,
           points: 3,
-          hint: 'בשורה 3 כתוב ten (10), לא twelve (12)!'
+          hint: 'באזור המודגש בקטע כתוב ten (10), לא twelve (12)!'
         },
         {
           id: 'e2-r6',
@@ -831,7 +833,7 @@ const UNIT3_EXAMS = [
           answer: 'yes',
           evidenceLine: 3,
           points: 3,
-          hint: 'בשורה 4: "with her brother, Tom."'
+          hint: 'בדקו במשפט המודגש בקטע: "with her brother, Tom."'
         },
         {
           id: 'e2-r7',
@@ -839,7 +841,7 @@ const UNIT3_EXAMS = [
           answer: 'no',
           evidenceLine: 6,
           points: 3,
-          hint: 'בשורה 7 אמא מביאה תפוח ושתי עוגיות (an apple and two cookies) — לא בננות!'
+          hint: 'באזור המודגש בקטע אמא מביאה תפוח ושתי עוגיות (an apple and two cookies) — לא בננות!'
         },
         {
           id: 'e2-r8',
@@ -847,7 +849,7 @@ const UNIT3_EXAMS = [
           answer: 'yes',
           evidenceLine: 7,
           points: 3,
-          hint: 'בדקו בשורה האחרונה: "Dana and Tom are happy!"'
+          hint: 'בדקו במשפט המודגש בסוף הקטע: "Dana and Tom are happy!"'
         }
       ]
     },
@@ -1214,6 +1216,7 @@ const UNIT3_EXAMS = [
     subtitle: 'מבחן מלא נוסף לחיזוק ביטחון עצמי · 32 שאלות · 100 נקודות',
     reading: {
       title: "Ben's Kitchen Party",
+      paragraphs: [[0, 1, 2], [3, 4, 5], [6, 7]],
       lines: [
         "This is Ben.",
         "On Thursday, Ben has a sandwich party at home.",
@@ -1233,7 +1236,7 @@ const UNIT3_EXAMS = [
           displayAnswer: 'nine',
           evidenceLine: 2,
           points: 3,
-          hint: 'חפשו בשורה 3 בן כמה בן (years old).'
+          hint: 'חפשו באזור המודגש בקטע בן כמה בן (years old).'
         },
         {
           id: 'e3-r2',
@@ -1243,7 +1246,7 @@ const UNIT3_EXAMS = [
           displayAnswer: 'five',
           evidenceLine: 3,
           points: 3,
-          hint: 'חפשו בשורה 4 באיזו שעה החברים באים (at ___ o\'clock).'
+          hint: 'חפשו באזור המודגש בקטע באיזו שעה החברים באים (at ___ o\'clock).'
         },
         {
           id: 'e3-r3',
@@ -1253,7 +1256,7 @@ const UNIT3_EXAMS = [
           displayAnswer: 'cookies',
           evidenceLine: 5,
           points: 3,
-          hint: 'חפשו בשורה 6 מה האחות של בן מביאה.'
+          hint: 'חפשו באזור המודגש בקטע מה האחות של בן מביאה.'
         }
       ],
       mcq: {
@@ -1263,7 +1266,7 @@ const UNIT3_EXAMS = [
         answer: 'under the table',
         evidenceLine: 6,
         points: 4,
-        hint: 'קראו את שורה 7: "His dog sits under the table..."'
+        hint: 'קראו את המשפט המודגש בקטע: "His dog sits under the table..."'
       },
       yesNoItems: [
         {
@@ -1272,7 +1275,7 @@ const UNIT3_EXAMS = [
           answer: 'no',
           evidenceLine: 1,
           points: 3,
-          hint: 'בשורה 2 כתוב On Thursday (יום חמישי), לא Monday!'
+          hint: 'באזור המודגש בקטע כתוב On Thursday (יום חמישי), לא Monday!'
         },
         {
           id: 'e3-r6',
@@ -1280,7 +1283,7 @@ const UNIT3_EXAMS = [
           answer: 'yes',
           evidenceLine: 4,
           points: 3,
-          hint: 'בדקו בשורה 5: "They wash the tomatoes..."'
+          hint: 'בדקו במשפט המודגש בקטע: "They wash the tomatoes..."'
         },
         {
           id: 'e3-r7',
@@ -1288,7 +1291,7 @@ const UNIT3_EXAMS = [
           answer: 'no',
           evidenceLine: 6,
           points: 3,
-          hint: 'בשורה 7 הכלב רוצה עוגייה (wants a cookie), לא כריך!'
+          hint: 'באזור המודגש בקטע הכלב רוצה עוגייה (wants a cookie), לא כריך!'
         },
         {
           id: 'e3-r8',
@@ -1296,7 +1299,7 @@ const UNIT3_EXAMS = [
           answer: 'yes',
           evidenceLine: 7,
           points: 3,
-          hint: 'בדקו בשורה 8: "The children eat and play together."'
+          hint: 'בדקו במשפט המודגש בסוף הקטע: "The children eat and play together."'
         }
       ]
     },
