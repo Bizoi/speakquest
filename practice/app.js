@@ -85,12 +85,21 @@
     const reviewCount = document.getElementById('review-count');
     const brandTitle = document.getElementById('brand-title') || document.querySelector('.brand-area h1');
     if (brandTitle) {
-      brandTitle.textContent = state.currentUnit === 'unit2'
-        ? '🏠 Unit 2: My Home, School & Town — אימון זיכרון פעיל (40 מילים)'
-        : '🥪 Unit 1: The Sandwich Party — אימון זיכרון פעיל (76 מילים)';
+      if (state.currentUnit === 'unit3') {
+        brandTitle.textContent = '📝 Unit 3: Exam Mastery — 3 מבחנים מלאים (הבנת הנקרא, אוצר מילים, דקדוק ותרגום)';
+      } else if (state.currentUnit === 'unit2') {
+        brandTitle.textContent = '🏠 Unit 2: My Home, School & Town — אימון זיכרון פעיל (40 מילים)';
+      } else {
+        brandTitle.textContent = '🥪 Unit 1: The Sandwich Party — אימון זיכרון פעיל (76 מילים)';
+      }
     }
     if (statMastered) {
-      statMastered.textContent = `✅ נלמדו ביחידה: ${unitMastered}/${unitWords.length} (סה"כ: ${totalMastered}/${ALL_WORDS.length})`;
+      if (state.currentUnit === 'unit3' && window.Unit3Engine) {
+        const u3Prog = window.Unit3Engine.getProgress(state);
+        statMastered.textContent = `✅ הושלמו ביחידה 3: ${u3Prog.done}/${u3Prog.total}`;
+      } else {
+        statMastered.textContent = `✅ נלמדו ביחידה: ${unitMastered}/${unitWords.length} (סה"כ: ${totalMastered}/${ALL_WORDS.length})`;
+      }
     }
     if (reviewCount) {
       reviewCount.textContent = String(state.reviewQueue.length);
@@ -423,9 +432,15 @@
       return;
     }
 
-    // If review queue has chunks/days/phonics, jump to that station
+    // If review queue has chunks/days/phonics/unit3, jump to that station
     const firstItem = state.reviewQueue[0];
-    if (firstItem.type === 'chunk') {
+    if (firstItem.type === 'unit3' && window.Unit3Engine) {
+      state.currentUnit = 'unit3';
+      window.Unit3Engine.jumpToReviewItem(state, firstItem.id);
+      syncUnitButtons();
+      saveState();
+      render();
+    } else if (firstItem.type === 'chunk') {
       switchMode('chunks');
     } else if (firstItem.type === 'day') {
       switchMode('days');
@@ -1763,6 +1778,22 @@
     updateHeaderStats();
     const main = document.getElementById('app-main');
     if (!main) return;
+
+    const modeTabsNav = document.querySelector('.mode-tabs');
+    if (modeTabsNav) {
+      modeTabsNav.style.display = state.currentUnit === 'unit3' ? 'none' : '';
+    }
+
+    if (state.currentUnit === 'unit3' && window.Unit3Engine) {
+      window.Unit3Engine.render(main, {
+        state,
+        speakEnglish,
+        saveState,
+        addToReviewQueue,
+        removeFromReviewQueue
+      });
+      return;
+    }
 
     if (state.mode === 'vocab') {
       if (activeSession && activeSession.sessionType === 'vocab-sprint') {
