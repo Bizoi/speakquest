@@ -851,6 +851,10 @@ function renderHUDAndMeter() {
   if (gwStars) gwStars.textContent = state.stars;
   const gwCoins = document.getElementById('gateway-coins');
   if (gwCoins) gwCoins.textContent = state.coins;
+  const mathStars = document.getElementById('math-hud-stars');
+  if (mathStars) mathStars.textContent = state.stars;
+  const mathCoins = document.getElementById('math-hud-coins');
+  if (mathCoins) mathCoins.textContent = state.coins;
   document.getElementById('active-grade-label').textContent = getGradeData().label;
 
   // Grade pill buttons & V2 Unit Bar
@@ -1587,20 +1591,37 @@ function renderShopModal() {
 function openEnglishFromGateway() {
   const gateway = document.getElementById('subject-gateway');
   const appWrapper = document.getElementById('english-app-wrapper');
+  const mathWrapper = document.getElementById('math-app-wrapper');
   if (gateway) gateway.classList.add('hidden');
+  if (mathWrapper) mathWrapper.classList.add('hidden');
   if (appWrapper) appWrapper.classList.remove('hidden');
   renderHUDAndMeter();
   navigateToScreen(state.activeScreen || 'screen-hub');
   window.scrollTo(0, 0);
 }
 
+function openMathFromGateway() {
+  if (window.onLeaveSpaceArcade) window.onLeaveSpaceArcade();
+  const gateway = document.getElementById('subject-gateway');
+  const appWrapper = document.getElementById('english-app-wrapper');
+  const mathWrapper = document.getElementById('math-app-wrapper');
+  if (gateway) gateway.classList.add('hidden');
+  if (appWrapper) appWrapper.classList.add('hidden');
+  if (mathWrapper) mathWrapper.classList.remove('hidden');
+  renderHUDAndMeter();
+  if (window.onEnterMathWorld) window.onEnterMathWorld();
+  window.scrollTo(0, 0);
+}
+
 function returnToSubjectGateway() {
   if (window.onLeaveSpaceArcade) window.onLeaveSpaceArcade();
   const appWrapper = document.getElementById('english-app-wrapper');
+  const mathWrapper = document.getElementById('math-app-wrapper');
   const gateway = document.getElementById('subject-gateway');
   const mathPreview = document.getElementById('gateway-math-preview');
   const cardsView = document.getElementById('gateway-cards-view');
   if (appWrapper) appWrapper.classList.add('hidden');
+  if (mathWrapper) mathWrapper.classList.add('hidden');
   if (gateway) gateway.classList.remove('hidden');
   if (mathPreview) mathPreview.classList.add('hidden');
   if (cardsView) cardsView.classList.remove('hidden');
@@ -1619,6 +1640,7 @@ function openMathPreview() {
 }
 
 window.openEnglishFromGateway = openEnglishFromGateway;
+window.openMathFromGateway = openMathFromGateway;
 window.returnToSubjectGateway = returnToSubjectGateway;
 window.openMathPreview = openMathPreview;
 
@@ -1634,7 +1656,13 @@ function initApp() {
   if (btnGatewayMathToEnglish) btnGatewayMathToEnglish.addEventListener('click', openEnglishFromGateway);
 
   const btnGatewayMath = document.getElementById('btn-gateway-math');
-  if (btnGatewayMath) btnGatewayMath.addEventListener('click', openMathPreview);
+  if (btnGatewayMath) btnGatewayMath.addEventListener('click', openMathFromGateway);
+
+  const btnMathBackGateway = document.getElementById('btn-math-back-gateway');
+  if (btnMathBackGateway) btnMathBackGateway.addEventListener('click', returnToSubjectGateway);
+
+  const btnMathSwitchEnglish = document.getElementById('btn-math-switch-english');
+  if (btnMathSwitchEnglish) btnMathSwitchEnglish.addEventListener('click', openEnglishFromGateway);
 
   const btnGatewayBackFromMath = document.getElementById('btn-gateway-back-from-math');
   if (btnGatewayBackFromMath) {
@@ -1920,8 +1948,11 @@ function initApp() {
   renderStage2();
   renderStage3();
 
-  if (new URLSearchParams(window.location.search).get('subject') === 'english') {
+  const subjectParam = new URLSearchParams(window.location.search).get('subject');
+  if (subjectParam === 'english') {
     openEnglishFromGateway();
+  } else if (subjectParam === 'math') {
+    openMathFromGateway();
   }
 }
 

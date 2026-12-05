@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261205a" />
+  <link rel="stylesheet" href="styles.css?v=20261205b" />
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
@@ -49,20 +49,21 @@
         <!-- Card 2: Math -->
         <button type="button" class="gateway-card gateway-card-math" id="btn-gateway-math">
           <div class="gateway-card-top">
-            <span class="gateway-card-pill gateway-pill-soon">✨ בקרוב!</span>
+            <span class="gateway-card-pill gateway-pill-open">🟢 פתוח ומוכן לשחק!</span>
             <div class="gateway-card-icon" aria-hidden="true">🛸🧮</div>
             <h2 class="gateway-card-title">חשבון</h2>
             <p class="gateway-card-subtitle">
-              כוכב המספרים של קוסמו · חיבור וחיסור, לוח הכפל, ואתגרי חישוב מהיר בחלל!
+              מסלול מצטיינים כיתה ב׳ → רמת כיתה ג׳ · כפל עד 30 · חיבור וחיסור עד 2,000 · 6 שאלות מילוליות!
             </p>
           </div>
           <div class="gateway-card-bottom">
             <div class="gateway-card-tags">
-              <span>חיבור וחיסור</span>
-              <span>לוח הכפל</span>
-              <span>בעיות מילוליות</span>
+              <span>24 תרגילים</span>
+              <span>כפל עד 30</span>
+              <span>עד 2,000</span>
+              <span>6 מילוליות</span>
             </div>
-            <span class="gateway-card-cta">🔭 הצצה לעולם החשבון ←</span>
+            <span class="gateway-card-cta">🚀 כניסה לעולם החשבון ←</span>
           </div>
         </button>
       </div>
@@ -744,6 +745,80 @@
   </main>
   </div>
 
+  <!-- Math World Wrapper (כוכב המספרים של קוסמו) -->
+  <div id="math-app-wrapper" class="hidden">
+    <header class="top-bar math-top-bar">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">🧮</span>
+        <div>
+          <div class="brand-title">
+            כוכב המספרים של קוסמו
+            <span class="v2-pill math-grade-pill">ב׳ → ג׳ 🌟</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <button type="button" class="stat-chip clickable" id="btn-math-back-gateway">🏠 עמוד שער</button>
+        <button type="button" class="stat-chip clickable" id="btn-math-switch-english">🌍 עבור לאנגלית</button>
+        <div class="stat-chip">⭐ <span id="math-hud-stars">0</span></div>
+        <div class="stat-chip">🪙 <span id="math-hud-coins">20</span></div>
+        <button type="button" class="stat-chip clickable" id="btn-math-reset">🔄 איפוס</button>
+      </div>
+    </header>
+
+    <main class="app-shell math-shell">
+      <section class="math-progress-card" aria-label="מד התקדמות בחשבון">
+        <div class="math-progress-top">
+          <div class="math-progress-title">
+            🚀 מד דלק המספרים — <span id="math-progress-pct">0%</span> (<span id="math-solved-count">0</span> / <span id="math-total-count">24</span> תרגילים)
+          </div>
+          <span class="streak-badge" id="math-streak-badge">🔥 רצף x0</span>
+        </div>
+        <div class="meter-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="math-progressbar">
+          <div class="meter-bar-fill" id="math-progress-fill"></div>
+        </div>
+      </section>
+
+      <div class="math-filter-row" role="group" aria-label="סינון תרגילי חשבון">
+        <button type="button" class="math-filter-btn active" data-math-filter="all" id="math-filter-all">🌟 הכל (24)</button>
+        <button type="button" class="math-filter-btn" data-math-filter="mul" id="math-filter-mul">✖️ כפל עד 30 (9)</button>
+        <button type="button" class="math-filter-btn" data-math-filter="addsub" id="math-filter-addsub">➕➖ עד 2,000 (9)</button>
+        <button type="button" class="math-filter-btn" data-math-filter="word" id="math-filter-word">📖 שאלות מילוליות (6)</button>
+        <button type="button" class="btn btn-gold btn-sm" id="btn-math-shuffle">🎲 ערבב תרגילים</button>
+      </div>
+
+      <section class="math-exercise-card" id="math-exercise-card" aria-label="תרגיל חשבון">
+        <div class="math-meta-row">
+          <div class="math-meta-pills">
+            <span class="arcade-pill-muted" id="math-q-counter">תרגיל 1 מתוך 24</span>
+            <span class="arcade-mode-pill" id="math-q-badge">✖️ כפל עד 30</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-math-hint">💡 רמז חכם</button>
+        </div>
+
+        <div class="math-story-box hidden" id="math-story-box"></div>
+        <div class="math-step-banner hidden" id="math-step-banner"></div>
+        <div class="math-equation-display ltr" id="math-equation-display">3 × 4 = ?</div>
+        <div class="math-hint-box hidden" id="math-hint-box" aria-live="polite"></div>
+
+        <div class="battery-choices-grid math-choices-grid" id="math-choices-grid" role="group" aria-label="4 אפשרויות בחירה"></div>
+
+        <form class="math-type-row" id="math-type-form">
+          <input type="number" inputmode="numeric" class="math-num-input ltr" id="math-num-input" placeholder="או הקלידו תשובה..." aria-label="הקלדת תשובה מספרית" />
+          <button type="submit" class="btn btn-primary btn-sm" id="btn-math-submit-num">בדוק תשובה ✓</button>
+        </form>
+
+        <div class="feedback-card hidden" id="math-feedback" aria-live="polite"></div>
+
+        <div class="math-nav-row">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-math-prev">➡️ הקודם</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-math-next">התרגיל הבא ⬅️</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
   <!-- Cosmo Space Shop Dialog (<dialog> with light-dismiss) -->
   <dialog class="modal-dialog" id="shop-dialog" aria-labelledby="shop-dialog-title">
     <div class="modal-inner">
@@ -761,7 +836,8 @@
     </div>
   </dialog>
 
-  <script src="app.js?v=20261205a"></script>
-  <script src="arcade.js?v=20261205a"></script>
+  <script src="app.js?v=20261205b"></script>
+  <script src="arcade.js?v=20261205b"></script>
+  <script src="math.js?v=20261205b"></script>
 </body>
 </html>
