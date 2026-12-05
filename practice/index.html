@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>מרכז התרגול לכיתה ד׳ — אנגלית וחשבון</title>
-  <link rel="stylesheet" href="styles.css?v=20261205portal" />
+  <link rel="stylesheet" href="styles.css?v=20261205m1" />
 </head>
 <body>
   <!-- Subject Portal (Landing Gate) -->
@@ -35,47 +35,24 @@
         <button type="button" class="subject-card subject-math" id="btn-choose-math" onclick="window.openSubject && window.openSubject('math')">
           <div class="subject-card-top">
             <span class="subject-icon" aria-hidden="true">➗</span>
-            <span class="subject-status soon">🚧 בהכנה</span>
+            <span class="subject-status ready">✅ פעיל · יחידה 1 (10 דפים)</span>
           </div>
           <h2 class="subject-title">חשבון (Math)</h2>
-          <p class="subject-desc">תרגול חשבון לכיתה ד׳ — כפל וחילוק, סדר פעולות חשבון, שברים, בעיות מילוליות והכנה למבחנים.</p>
+          <p class="subject-desc">יחידה 1 — חזרה למבדק לכיתה ד׳: מספרים עד 100,000, חיבור וחיסור במאונך, כפל, סדר פעולות, אומדן, שברים, היקף ומשושה אינטראקטיבי!</p>
           <div class="subject-meta">
-            <span>✖️ כפל וחילוק</span>
+            <span>🔢 עד 100,000</span>
+            <span>🧩 סדר פעולות</span>
             <span>🍰 שברים</span>
-            <span>🧮 בעיות מילוליות</span>
+            <span>⬡ גאומטריה</span>
           </div>
-          <span class="subject-cta secondary">כניסה לאזור חשבון ←</span>
+          <span class="subject-cta secondary">כנסו לתרגול חשבון ←</span>
         </button>
       </div>
     </div>
   </section>
 
-  <!-- Math Placeholder View (Ready for Math Units) -->
-  <section class="portal-shell" id="math-app" hidden aria-label="אזור תרגול חשבון">
-    <div class="portal-card math-placeholder-card">
-      <div class="math-topbar">
-        <button type="button" class="btn btn-secondary" id="btn-math-back" onclick="window.openSubject && window.openSubject('portal')">
-          → חזרה לבחירת מקצוע
-        </button>
-        <span class="subject-status soon">🚧 אזור חשבון — מוכן לבנייה</span>
-      </div>
-      <div class="math-hero">
-        <div class="math-big-icon" aria-hidden="true">➗✖️➕➖</div>
-        <h2>תרגול חשבון לכיתה ד׳ — בקרוב כאן!</h2>
-        <p class="portal-subtitle">
-          אזור החשבון מוכן לקבל את היחידות, דפי העבודה והמבחנים שנבנה יחד. בינתיים אפשר לחזור ולתרגל אנגלית!
-        </p>
-        <div class="math-actions">
-          <button type="button" class="btn btn-primary" onclick="window.openSubject && window.openSubject('english')">
-            🇬🇧 מעבר לתרגול אנגלית
-          </button>
-          <button type="button" class="btn btn-secondary" onclick="window.openSubject && window.openSubject('portal')">
-            🏠 חזרה לעמוד השער
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- Math Practice App (Rendered by math.js) -->
+  <section id="math-app" hidden aria-label="אזור תרגול חשבון"></section>
 
   <!-- Existing English Practice App -->
   <div class="app-shell" id="english-app" hidden>
@@ -130,9 +107,11 @@
     <main id="app-main" aria-live="polite"></main>
   </div>
 
-  <script src="data.js?v=20261205portal"></script>
-  <script src="unit3-data.js?v=20261205portal"></script>
-  <script src="unit3.js?v=20261205portal"></script>
-  <script src="app.js?v=20261205portal"></script>
+  <script src="data.js?v=20261205m1"></script>
+  <script src="unit3-data.js?v=20261205m1"></script>
+  <script src="unit3.js?v=20261205m1"></script>
+  <script src="math-data.js?v=20261205m1"></script>
+  <script src="math.js?v=20261205m1"></script>
+  <script src="app.js?v=20261205m1"></script>
 </body>
 </html>

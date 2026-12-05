@@ -1826,6 +1826,8 @@
       syncUnitButtons();
       syncTabButtons();
       render();
+    } else if (target === 'math' && window.MathEngine) {
+      window.MathEngine.render(math);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
