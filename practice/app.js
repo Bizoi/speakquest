@@ -1811,6 +1811,26 @@
     }
   }
 
+  function openSubject(subject) {
+    const portal = document.getElementById('subject-portal');
+    const english = document.getElementById('english-app');
+    const math = document.getElementById('math-app');
+    if (!portal || !english || !math) return;
+
+    const target = subject === 'english' || subject === 'math' ? subject : 'portal';
+    portal.hidden = target !== 'portal';
+    english.hidden = target !== 'english';
+    math.hidden = target !== 'math';
+
+    if (target === 'english') {
+      syncUnitButtons();
+      syncTabButtons();
+      render();
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  window.openSubject = openSubject;
+
   function init() {
     document.querySelectorAll('.unit-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1854,6 +1874,7 @@
     syncUnitButtons();
     syncTabButtons();
     render();
+    openSubject('portal');
   }
 
   if (document.readyState === 'loading') {

@@ -2128,3 +2128,241 @@ h1, h2, h3, .question-prompt {
   border: 1px solid #fcd34d;
   color: #78350f;
 }
+
+
+/* ============================================================================
+ * SUBJECT PORTAL (LANDING GATE: ENGLISH / MATH)
+ * ============================================================================ */
+[hidden] {
+  display: none !important;
+}
+
+.portal-shell {
+  max-width: 860px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 28px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portal-card {
+  width: 100%;
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.portal-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.portal-pill {
+  display: inline-block;
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+  border: 1px solid #bfdbfe;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.portal-header h1 {
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.portal-subtitle {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.subject-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: 18px;
+  padding: 20px;
+  text-align: right;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  color: var(--text-main);
+}
+
+.subject-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09);
+}
+
+.subject-card.subject-english {
+  border-color: #93c5fd;
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 42%);
+}
+
+.subject-card.subject-english:hover {
+  border-color: var(--primary);
+}
+
+.subject-card.subject-math {
+  border-color: #a7f3d0;
+  background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 42%);
+}
+
+.subject-card.subject-math:hover {
+  border-color: #059669;
+}
+
+.subject-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.subject-icon {
+  font-size: 2.3rem;
+  line-height: 1;
+}
+
+.subject-status {
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.subject-status.ready {
+  background: var(--success-soft);
+  color: #166534;
+}
+
+.subject-status.soon {
+  background: var(--warning-soft);
+  color: #92400e;
+}
+
+.subject-title {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--text-main);
+}
+
+.subject-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.subject-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.subject-meta span {
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  padding: 3px 8px;
+  border-radius: 8px;
+  color: var(--text-main);
+}
+
+.subject-cta {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.subject-cta.secondary {
+  background: #059669;
+  color: #ffffff;
+}
+
+.portal-back-btn {
+  cursor: pointer;
+  background: var(--primary-soft);
+  border-color: #bfdbfe;
+  color: var(--primary-hover);
+  transition: transform 0.15s ease;
+}
+
+.portal-back-btn:hover {
+  transform: translateY(-1px);
+}
+
+.math-placeholder-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.math-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.math-hero {
+  text-align: center;
+  padding: 20px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.math-big-icon {
+  font-size: 2.6rem;
+  letter-spacing: 6px;
+}
+
+.math-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+@media (max-width: 680px) {
+  .portal-grid {
+    grid-template-columns: 1fr;
+  }
+  .portal-card {
+    padding: 20px 16px;
+  }
+  .portal-header h1 {
+    font-size: 1.35rem;
+  }
+}
