@@ -3,15 +3,87 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>מבצע חילוץ החללית של קוסמו — SpeakQuest V2</title>
+  <title>הרפתקת הלמידה של קוסמו — אנגלית וחשבון</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261204b" />
+  <link rel="stylesheet" href="styles.css?v=20261205a" />
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
+  <!-- Subject Portal / Gateway Page (עמוד שער) -->
+  <section class="subject-gateway" id="subject-gateway" aria-label="עמוד שער — בחירת מקצוע">
+    <div class="gateway-shell">
+      <header class="gateway-hero">
+        <div class="gateway-avatar" aria-hidden="true">🐶🧑‍🚀</div>
+        <span class="gateway-badge">🚀 עמוד השער — ברוכים הבאים!</span>
+        <h1 class="gateway-title">במה נשחק ונלמד היום?</h1>
+        <p class="gateway-subtitle">בחרו עולם למידה כדי להמריא עם קוסמו הכלב האסטרונאוט</p>
+        <div class="gateway-reward-chip" aria-label="כוכבים ומטבעות שנצברו">
+          ⭐ <span id="gateway-stars">0</span> כוכבים · 🪙 <span id="gateway-coins">20</span> מטבעות
+        </div>
+      </header>
+
+      <div class="gateway-cards-grid" id="gateway-cards-view">
+        <!-- Card 1: English -->
+        <button type="button" class="gateway-card gateway-card-english" id="btn-gateway-english">
+          <div class="gateway-card-top">
+            <span class="gateway-card-pill gateway-pill-open">🟢 פתוח ומוכן לשחק!</span>
+            <div class="gateway-card-icon" aria-hidden="true">🚀🗣️</div>
+            <h2 class="gateway-card-title">אנגלית</h2>
+            <p class="gateway-card-subtitle">
+              מבצע חילוץ החללית של קוסמו · 3 יחידות לכיתות ב׳–ג׳, כיתה ד׳, ואולם משחקי חלל!
+            </p>
+          </div>
+          <div class="gateway-card-bottom">
+            <div class="gateway-card-tags">
+              <span>82 מילים</span>
+              <span>32 משפטי תקשורת</span>
+              <span>4 שלבים + 3 משחקי ארקייד</span>
+            </div>
+            <span class="gateway-card-cta">🚀 כניסה לעולם האנגלית ←</span>
+          </div>
+        </button>
+
+        <!-- Card 2: Math -->
+        <button type="button" class="gateway-card gateway-card-math" id="btn-gateway-math">
+          <div class="gateway-card-top">
+            <span class="gateway-card-pill gateway-pill-soon">✨ בקרוב!</span>
+            <div class="gateway-card-icon" aria-hidden="true">🛸🧮</div>
+            <h2 class="gateway-card-title">חשבון</h2>
+            <p class="gateway-card-subtitle">
+              כוכב המספרים של קוסמו · חיבור וחיסור, לוח הכפל, ואתגרי חישוב מהיר בחלל!
+            </p>
+          </div>
+          <div class="gateway-card-bottom">
+            <div class="gateway-card-tags">
+              <span>חיבור וחיסור</span>
+              <span>לוח הכפל</span>
+              <span>בעיות מילוליות</span>
+            </div>
+            <span class="gateway-card-cta">🔭 הצצה לעולם החשבון ←</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Friendly Math Preview Panel -->
+      <div class="gateway-math-preview hidden" id="gateway-math-preview" aria-live="polite">
+        <div class="gateway-math-icon" aria-hidden="true">🛸🧮✨</div>
+        <h2 class="gateway-math-title">עולם החשבון בבנייה — ממריאים בקרוב!</h2>
+        <p class="gateway-math-desc">
+          קוסמו וצוות החללית מכינים לכם הרפתקת מספרים חדשה בגלקסיה: משימות חיבור וחיסור עד 100,
+          אתגרי לוח הכפל בחלל, ויירוט מטאורים של תרגילים במהירות האור!
+        </p>
+        <div class="gateway-math-actions">
+          <button type="button" class="btn btn-outline" id="btn-gateway-back-from-math">⬅️ חזרה לעמוד השער</button>
+          <button type="button" class="btn btn-primary" id="btn-gateway-math-to-english">🚀 בינתיים — כניסה לאנגלית!</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="english-app-wrapper" class="hidden">
   <!-- Top Navigation & HUD -->
   <header class="top-bar">
     <div class="brand">
@@ -39,6 +111,7 @@
     </div>
 
     <div class="hud-stats">
+      <button type="button" class="stat-chip clickable" id="btn-back-to-gateway" title="חזרה לעמוד השער (אנגלית / חשבון)">🏠 עמוד שער</button>
       <button type="button" class="stat-chip clickable" id="btn-open-story" title="הצג את סיפור המשימה">
         📖 סיפור המשימה
       </button>
@@ -669,6 +742,7 @@
       </div>
     </section>
   </main>
+  </div>
 
   <!-- Cosmo Space Shop Dialog (<dialog> with light-dismiss) -->
   <dialog class="modal-dialog" id="shop-dialog" aria-labelledby="shop-dialog-title">
@@ -687,7 +761,7 @@
     </div>
   </dialog>
 
-  <script src="app.js?v=20261204b"></script>
-  <script src="arcade.js?v=20261204b"></script>
+  <script src="app.js?v=20261205a"></script>
+  <script src="arcade.js?v=20261205a"></script>
 </body>
 </html>

@@ -847,6 +847,10 @@ function fireConfetti() {
 function renderHUDAndMeter() {
   document.getElementById('hud-stars').textContent = state.stars;
   document.getElementById('hud-coins').textContent = state.coins;
+  const gwStars = document.getElementById('gateway-stars');
+  if (gwStars) gwStars.textContent = state.stars;
+  const gwCoins = document.getElementById('gateway-coins');
+  if (gwCoins) gwCoins.textContent = state.coins;
   document.getElementById('active-grade-label').textContent = getGradeData().label;
 
   // Grade pill buttons & V2 Unit Bar
@@ -1579,9 +1583,71 @@ function renderShopModal() {
   });
 }
 
+/* Subject Portal / Gateway Navigation */
+function openEnglishFromGateway() {
+  const gateway = document.getElementById('subject-gateway');
+  const appWrapper = document.getElementById('english-app-wrapper');
+  if (gateway) gateway.classList.add('hidden');
+  if (appWrapper) appWrapper.classList.remove('hidden');
+  renderHUDAndMeter();
+  navigateToScreen(state.activeScreen || 'screen-hub');
+  window.scrollTo(0, 0);
+}
+
+function returnToSubjectGateway() {
+  if (window.onLeaveSpaceArcade) window.onLeaveSpaceArcade();
+  const appWrapper = document.getElementById('english-app-wrapper');
+  const gateway = document.getElementById('subject-gateway');
+  const mathPreview = document.getElementById('gateway-math-preview');
+  const cardsView = document.getElementById('gateway-cards-view');
+  if (appWrapper) appWrapper.classList.add('hidden');
+  if (gateway) gateway.classList.remove('hidden');
+  if (mathPreview) mathPreview.classList.add('hidden');
+  if (cardsView) cardsView.classList.remove('hidden');
+  const gwStars = document.getElementById('gateway-stars');
+  if (gwStars) gwStars.textContent = state.stars;
+  const gwCoins = document.getElementById('gateway-coins');
+  if (gwCoins) gwCoins.textContent = state.coins;
+  window.scrollTo(0, 0);
+}
+
+function openMathPreview() {
+  const cardsView = document.getElementById('gateway-cards-view');
+  const mathPreview = document.getElementById('gateway-math-preview');
+  if (cardsView) cardsView.classList.add('hidden');
+  if (mathPreview) mathPreview.classList.remove('hidden');
+}
+
+window.openEnglishFromGateway = openEnglishFromGateway;
+window.returnToSubjectGateway = returnToSubjectGateway;
+window.openMathPreview = openMathPreview;
+
 /* Wire All Event Listeners */
 function initApp() {
   loadState();
+
+  // Subject Portal / Gateway Controls
+  const btnGatewayEnglish = document.getElementById('btn-gateway-english');
+  if (btnGatewayEnglish) btnGatewayEnglish.addEventListener('click', openEnglishFromGateway);
+
+  const btnGatewayMathToEnglish = document.getElementById('btn-gateway-math-to-english');
+  if (btnGatewayMathToEnglish) btnGatewayMathToEnglish.addEventListener('click', openEnglishFromGateway);
+
+  const btnGatewayMath = document.getElementById('btn-gateway-math');
+  if (btnGatewayMath) btnGatewayMath.addEventListener('click', openMathPreview);
+
+  const btnGatewayBackFromMath = document.getElementById('btn-gateway-back-from-math');
+  if (btnGatewayBackFromMath) {
+    btnGatewayBackFromMath.addEventListener('click', () => {
+      const cardsView = document.getElementById('gateway-cards-view');
+      const mathPreview = document.getElementById('gateway-math-preview');
+      if (mathPreview) mathPreview.classList.add('hidden');
+      if (cardsView) cardsView.classList.remove('hidden');
+    });
+  }
+
+  const btnBackToGateway = document.getElementById('btn-back-to-gateway');
+  if (btnBackToGateway) btnBackToGateway.addEventListener('click', returnToSubjectGateway);
 
   // Story Intro Banner dismiss & reopen
   document.getElementById('btn-dismiss-story').addEventListener('click', () => {
@@ -1853,7 +1919,10 @@ function initApp() {
   renderStage1();
   renderStage2();
   renderStage3();
-  navigateToScreen(state.activeScreen || 'screen-hub');
+
+  if (new URLSearchParams(window.location.search).get('subject') === 'english') {
+    openEnglishFromGateway();
+  }
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
